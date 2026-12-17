@@ -41,12 +41,12 @@ export const FEATURES: FeatureDefinition[] = [
   { id: 'deep-research', name: 'Deep Research', group: 'Créer', status: 'DÉVELOPPÉ', description: 'API/UI de recherche + synthèse IA. Sources réelles uniquement si clé recherche configurée (Tavily/Brave/Serper). BLOQUÉ sans clés.', href: '/research' },
 
   // Médias
-  { id: 'image', name: 'Image', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération et édition d’images via fournisseurs connectés.', href: '/studio/image' },
-  { id: 'video', name: 'Vidéo', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération vidéo via fournisseurs connectés.', href: '/studio/video' },
-  { id: 'audio', name: 'Audio', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération et traitement audio.', href: '/studio/audio' },
-  { id: 'voice', name: 'Voix', group: 'Médias', status: 'PLANIFIÉ', description: 'Synthèse et clonage vocal selon fournisseur.', href: '/studio/voice' },
-  { id: 'music', name: 'Musique', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération musicale via fournisseurs connectés.', href: '/studio/music' },
-  { id: 'documents', name: 'Documents', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération de PDF, DOCX, PPTX, XLSX.', href: '/studio/documents' },
+  { id: 'image', name: 'Image', group: 'Médias', status: 'DÉVELOPPÉ', description: 'Édition locale réelle (canvas) + génération via adaptateurs OpenAI/Hugging Face. BLOQUÉ sans clé serveur.', href: '/studios/image' },
+  { id: 'video', name: 'Vidéo', group: 'Médias', status: 'DÉVELOPPÉ', description: 'Export WebM réel produit localement via canvas/MediaRecorder. Génération par modèle BLOQUÉE sans clé serveur.', href: '/studios/video' },
+  { id: 'audio', name: 'Audio', group: 'Médias', status: 'DÉVELOPPÉ', description: 'Synthèse vocale et transcription réelles via le navigateur ; repli serveur BLOQUÉ sans clé.', href: '/studios/audio' },
+  { id: 'voice', name: 'Voix', group: 'Médias', status: 'DÉVELOPPÉ', description: 'Voix réellement disponibles sur l’appareil via SpeechSynthesis ; clonage vocal BLOQUÉ sans fournisseur.', href: '/studios/audio' },
+  { id: 'music', name: 'Musique', group: 'Médias', status: 'DÉVELOPPÉ', description: 'Export WebM local réel ; génération musicale par modèle BLOQUÉE sans clé serveur.', href: '/studios/music' },
+  { id: 'documents', name: 'Documents', group: 'Médias', status: 'DÉVELOPPÉ', description: 'Génération réelle TXT/MD/JSON/HTML dans le navigateur. PDF/DOCX/PPTX/XLSX BLOQUÉS sans bibliothèque dédiée.', href: '/studios/audio' },
 
   // Intelligence
   { id: 'model-center', name: 'Model Center', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Registre réel + comparateur de deux modèles via appels parallèles. Vote arène persisté BLOQUÉ sans base sécurisée.', href: '/models' },
