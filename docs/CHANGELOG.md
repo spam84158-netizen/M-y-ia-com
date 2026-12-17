@@ -53,3 +53,28 @@
 - **Aucune clé API fournisseur obtenue/créée** (action humaine autorisée requise). Le chat est fonctionnel uniquement après configuration d'une clé serveur.
 - **Supabase non configuré** (URL/anon key/OAuth providers) : flux auth codés mais BLOQUÉS au runtime sans config.
 - **Push GitHub BLOQUÉ sur ce device** : `git push` échoue (`could not read Username for 'https://github.com'`) et `gh auth status` indique non connecté. Les commits locaux sont préservés.
+
+
+## Lots 4/5 — Code, Builder, Agents, Deep Research, modération (2026-12-17)
+
+### Ajouté
+- `/api/chat` : paramètre `task` validé (chat/code/reasoning/vision) et modération hard-block entrée/sortie via `moderateInput`/`moderateOutput` (mode Libre toujours BLOQUÉ).
+- `packages/ai/src/moderation.ts` : catégories absolues (mineurs, automutilation, armes/CBRN, malware, terrorisme, doxxing, fraude, deepfake abusif) + `packages/ai/src/moderation.test.ts`.
+- `apps/web/src/components/chat/chat-workspace.tsx` : composant de chat SSE partagé ; `/chat` refactorisé pour l’utiliser.
+- `/code` : workspace AI Code réel (gateway + éditeur local + copier/télécharger). Sandbox/exécution/tests automatiques explicitement BLOQUÉS.
+- `/builder` : Builder IA réel (génération de fichiers formatés + export local). Déploiement automatique BLOQUÉ.
+- `/agents` + `POST /api/agents/run` : exécution d’agents via le gateway (plan, exécution, limites). Aucun outil externe simulé.
+- `/research` + `GET|POST /api/research` : providers recherche réservés à des clés serveur (`TAVILY_API_KEY`, `BRAVE_SEARCH_API_KEY`, `SERPER_API_KEY`) ; sources affichées seulement si réellement récupérées ; synthèse via gateway IA, sinon BLOQUÉE.
+- `GET /api/auth/session` : état de session Supabase réel ou raison d’indisponibilité.
+- `.env.example` : variables recherche ajoutées. Registre de features et `docs/FEATURES.md`/`docs/PLAN.md` mis à jour.
+
+### Vérifications exécutées (réelles)
+- `pnpm -r --workspace-concurrency=1 run typecheck` : **RÉUSSI** après corrections de typage strict (`noUncheckedIndexedAccess`) sur Builder/Research/Agents/providers.
+- `pnpm -r --workspace-concurrency=1 run lint` : **RÉUSSI** (aucune erreur, aucun `any` résiduel dans ces fichiers).
+- `pnpm test` : **NON EXÉCUTÉ localement** (contrainte utilisateur/Termux). Les tests Vitest ajoutés (`router.test.ts`, `moderation.test.ts`) sont prévus pour CI.
+- `pnpm build` / Playwright / captures `docs/screens/` : **NON EXÉCUTÉS localement** (contrainte utilisateur + navigateurs indisponibles sur Termux). CI GitHub Actions.
+
+### Blocages honnêtes
+- Aucun fournisseur IA configuré : Chat/Code/Builder/Agents/Research sont **DÉVELOPPÉS et testés statiquement**, mais pas **BRANCHÉS** ni **OPÉRATIONNELS** en production.
+- Aucun fournisseur de recherche configuré : Deep Research ne produit pas de sources fictives.
+- Sandbox, exécution de code, déploiement, outils externes, Supabase/Stripe/Mobile Money : BLOQUÉS tant que les secrets/infra ne sont pas fournis par une action humaine autorisée.

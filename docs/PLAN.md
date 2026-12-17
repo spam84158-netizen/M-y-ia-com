@@ -36,7 +36,8 @@
 - [x] Pages `/chat` et `/models` avec statuts réels (aucune réponse simulée).
 - [x] Documentation `docs/PROVIDERS.md`.
 - [ ] Clés fournisseurs → BLOQUÉ ; aucun modèle marqué OPÉRATIONNEL sans clé et tests d'acceptation.
-- [ ] Crédits/quotas, modération, reprise SSE, pièces jointes, comparateur/arena → à faire.
+- [x] Modération hard-block entrée/sortie (`packages/ai/src/moderation.ts`) + test unitaire (`moderation.test.ts`).
+- [ ] Crédits/quotas, reprise SSE, pièces jointes, comparateur/arena → à faire.
 
 ## Lot 3 — Monétisation et modes
 
@@ -45,12 +46,15 @@
 
 ## Lot 4 — Développement
 
-- [ ] Workspace, AI Code, Builder, sandbox, GitHub, snapshots.
-- [ ] BLOQUÉ sans fournisseur sandbox/GitHub OAuth.
+- [x] Workspace AI Code (`/code`) : chat tâche `code`, éditeur local, export fichier.
+- [x] Builder IA (`/builder`) : génération formatée de fichiers + export local.
+- [ ] Sandbox isolé, exécution/tests automatiques, GitHub OAuth, snapshots → BLOQUÉ (aucun fournisseur sandbox/OAuth configuré).
 
 ## Lot 5 — Agents, recherche, connaissances
 
-- [ ] Agent Studio, orchestrateur, Deep Research, Knowledge/RAG pgvector.
+- [x] Agent Studio (`/agents` + `/api/agents/run`) : plan/exécution/limites via gateway IA réel.
+- [x] Deep Research (`/research` + `/api/research`) : recherche web configurable + synthèse sourcée honnête.
+- [ ] Orchestrateur multi-agents, Knowledge/RAG pgvector → à faire / BLOQUÉ sans base Supabase.
 
 ## Lot 6 — Médias
 

@@ -36,9 +36,9 @@ export const GROUP_ORDER: FeatureGroup[] = ['Créer', 'Médias', 'Intelligence',
 export const FEATURES: FeatureDefinition[] = [
   // Créer
   { id: 'chat', name: 'Chat', group: 'Créer', status: 'DÉVELOPPÉ', description: 'Chat streaming réel via /api/chat (SSE) avec sélection de modèle. BLOQUÉ sans clé fournisseur configurée côté serveur.', href: '/chat' },
-  { id: 'code', name: 'Code', group: 'Créer', status: 'PLANIFIÉ', description: 'Workspace de code avec agent, diffs validables et sandbox.', href: '/code' },
-  { id: 'builder', name: 'Builder', group: 'Créer', status: 'PLANIFIÉ', description: 'Génération de projets exécutables à partir d’une description.', href: '/builder' },
-  { id: 'deep-research', name: 'Deep Research', group: 'Créer', status: 'PLANIFIÉ', description: 'Recherche web sourcée avec rapport et citations vérifiables.', href: '/research' },
+  { id: 'code', name: 'Code', group: 'Créer', status: 'DÉVELOPPÉ', description: 'Workspace code IA (chat code + éditeur + export local). Génération réelle via provider connecté. Sandbox/exécution/tests automatiques BLOQUÉS.', href: '/code' },
+  { id: 'builder', name: 'Builder', group: 'Créer', status: 'DÉVELOPPÉ', description: 'Builder IA qui génère une structure de fichiers (format FILE) et export local. Exécution/déploiement automatique BLOQUÉS.', href: '/builder' },
+  { id: 'deep-research', name: 'Deep Research', group: 'Créer', status: 'DÉVELOPPÉ', description: 'API/UI de recherche + synthèse IA. Sources réelles uniquement si clé recherche configurée (Tavily/Brave/Serper). BLOQUÉ sans clés.', href: '/research' },
 
   // Médias
   { id: 'image', name: 'Image', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération et édition d’images via fournisseurs connectés.', href: '/studio/image' },
@@ -50,7 +50,7 @@ export const FEATURES: FeatureDefinition[] = [
 
   // Intelligence
   { id: 'model-center', name: 'Model Center', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Registre modèles/fournisseurs réel (statut env). Comparateur/arena non implémentés.', href: '/models' },
-  { id: 'agent-studio', name: 'Agent Studio', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Configuration d’agents, outils, budgets et exécutions.', href: '/agents' },
+  { id: 'agent-studio', name: 'Agent Studio', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Exécution d’agents via gateway IA réel (plan/exécution/limites). Outils externes (shell/web/deploy/DB) BLOQUÉS sans intégrations.', href: '/agents' },
   { id: 'knowledge', name: 'Knowledge & Memory', group: 'Intelligence', status: 'PLANIFIÉ', description: 'RAG, collections de documents et mémoire utilisateur contrôlable.', href: '/knowledge' },
   { id: 'data', name: 'Data', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Analyse de données et tableaux.', href: '/data' },
   { id: 'translate', name: 'Translate', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Traduction et localisation.', href: '/translate' },

@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { z } from 'zod';
-import { createAdapter, routeModel } from '@aldetic/ai';
+import { createAdapter, moderateInput, moderateOutput, routeModel } from '@aldetic/ai';
 
 export const runtime = 'nodejs';
 
@@ -17,6 +17,7 @@ const bodySchema = z.object({
   model: z.string().optional(),
   mode: z.enum(['standard', 'libre']).default('standard'),
   temperature: z.number().min(0).max(2).optional(),
+  task: z.enum(['chat', 'code', 'reasoning', 'vision']).default('chat'),
 });
 
 function sse(data: unknown): string {
@@ -33,7 +34,17 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  const { messages, model: requestedModel, mode, temperature } = parsed.data;
+  const { messages, model: requestedModel, mode, temperature, task } = parsed.data;
+
+  // Hard-block absolute categories in both modes (input).
+  const lastUser = [...messages].reverse().find((m) => m.role === 'user');
+  const mod = moderateInput(lastUser?.content ?? '', mode);
+  if (!mod.allowed) {
+    return new Response(sse({ type: 'error', error: mod.reason ?? 'Contenu bloqué par la politique de sécurité.' }), {
+      status: 400,
+      headers: { 'Content-Type': 'text/event-stream; charset=utf-8' },
+    });
+  }
 
   // Mode Libre is not publicly enabled in this build: keep the guard explicit.
   if (mode === 'libre') {
@@ -49,7 +60,7 @@ export async function POST(req: NextRequest) {
 
   const decision = routeModel(
     {
-      task: 'chat',
+      task,
       quality: 'balanced',
       mode,
       requestedModel,
@@ -85,6 +96,7 @@ export async function POST(req: NextRequest) {
           sse({ type: 'meta', model: decision.model, provider: decision.provider, reason: decision.reason }),
         ),
       );
+      let fullText = '';
       try {
         for await (const chunk of adapter.stream({
           model: decision.model,
@@ -92,6 +104,14 @@ export async function POST(req: NextRequest) {
           temperature,
           mode,
         })) {
+          if (chunk.type === 'text' && chunk.text) {
+            fullText += chunk.text;
+            const outMod = moderateOutput(fullText, mode);
+            if (!outMod.allowed) {
+              controller.enqueue(encoder.encode(sse({ type: 'error', error: outMod.reason ?? 'Sortie bloquée.' })));
+              break;
+            }
+          }
           controller.enqueue(encoder.encode(sse(chunk)));
           if (chunk.type === 'error' || chunk.type === 'done') break;
         }
