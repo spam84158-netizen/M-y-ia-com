@@ -39,6 +39,34 @@ Le mode `libre` est refusé côté serveur tant que les conditions d’accès (�
 
 Ces routes renvoient `503` avec une raison explicite quand Supabase n’est pas configuré. Elles ne renvoient jamais de clé ni de secret.
 
+## Routes médias
+
+| Méthode | Route | Description | Réponse |
+|---|---|---|---|
+| `GET` | `/api/integrations/media` | Capacités médias (booléens et motifs, jamais de valeurs de secrets). | JSON |
+| `POST` | `/api/media/image` | Génération d’image via adaptateur serveur. Entrée Zod + modération ; `503` sans clé. | JSON |
+
+## Routes Knowledge
+
+| Méthode | Route | Description | Réponse |
+|---|---|---|---|
+| `GET` | `/api/knowledge` | Documents importés et nombre de segments du processus courant. | JSON |
+| `POST` | `/api/knowledge` | Import d’un document texte réel (`name`, `mimeType`, `content`). | JSON `201` |
+| `POST` | `/api/knowledge/query` | Recherche lexicale sourcée (`query`). | JSON |
+| `POST` | `/api/knowledge/delete` | Suppression d’un document (`id`) et de ses segments. | JSON |
+
+Le stockage Knowledge est volatile et limité au processus serveur courant. Aucune réponse n’est fabriquée quand aucun passage ne correspond.
+
+## Routes Workflow, Analytics et Admin
+
+| Méthode | Route | Description | Réponse |
+|---|---|---|---|
+| `POST` | `/api/workflow/run` | Exécution séquentielle validée par Zod. Étapes IA via gateway ; `error` SSE si aucune clé. | `text/event-stream` (`step`, `error`, `done`) |
+| `GET` | `/api/analytics` | Agrégats calculés sur les événements réellement enregistrés. | JSON |
+| `GET` | `/api/admin` | Session Supabase + `public.is_admin()`; utilisateurs réels via service role si autorisé. | JSON |
+
+`GET /api/admin` n’accepte jamais d’indicateur admin venant du navigateur. Sans session ou sans `public.is_admin()`, il renvoie `allowed: false` avec une raison, sans données utilisateur.
+
 ## Limites connues
 
 - Aucun jeton développeur n’est émis : le stockage haché, les scopes et la rotation ne sont pas implémentés (`/api-center`).

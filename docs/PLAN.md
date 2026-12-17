@@ -60,22 +60,22 @@
 
 ## Lot 6 — Médias
 
-- [ ] Studios image/audio/voix/documents/vidéo/musique. BLOQUÉ sans fournisseurs médias.
+- [x] Studios image/audio/voix/vidéo/musique/documents avec export local réel. Génération par modèles BLOQUÉE sans clé serveur (adaptateurs prêts).
 
 ## Lot 7 — Plateforme et production
 
 - [x] API Center (`/api-center`, `/api/integrations`) : statuts de configuration et endpoints réels, sans secret.
 - [x] Comptes (`/api/account`, `/settings/account`, `/reset-password`), sécurité de session (`/settings/security`) et facturation honnête (`/settings/billing`).
 - [x] Documentation de déploiement/API/intégrations/sécurité + manifeste PWA de base.
-- [ ] Workflows, analytics, admin complet, durcissement final, captures e2e → BLOQUÉ/à faire.
+- [x] Workflows, analytics et admin de base dans le Lot 8. Durcissement final et captures e2e en CI.
 
 ## Lot 8 — Multimédia, Knowledge et automatisation
 
 - [x] Fondations pures : catalogue des capacités médias, adaptateurs serveur env-gatés, garde-fous Zod, registre analytics volatile honnête, garde admin `public.is_admin()`, utilitaires Knowledge et schéma Workflow (`apps/web/src/lib`).
-- [ ] Studios image/audio/voix/vidéo/musique/documents/transcription → en cours.
-- [ ] Knowledge Base + RAG local → en cours.
-- [ ] Workflow Studio → en cours.
-- [ ] Analytics + Admin Center → en cours.
+- [x] Studios image/audio/voix/vidéo/musique/documents/transcription : exports et capacités navigateur réels, génération serveur env-gatée.
+- [x] Knowledge Base + RAG local : import réel, segmentation, recherche lexicale sourcée. Persistance/vectoriel BLOQUÉS.
+- [x] Workflow Studio : exécution séquentielle SSE, étapes IA via gateway env-gaté.
+- [x] Analytics + Admin Center : métriques réelles volatiles, accès par `public.is_admin()` et utilisateurs via service role.
 - [ ] Audit visuel complet : inspecté statiquement sur Termux (`docs/VISUAL_AUDIT.md`) ; validation navigateur BLOQUÉE (Playwright `Unsupported platform: android`). Correctifs ciblés et captures en CI.
 
 ## Stratégie de vérité

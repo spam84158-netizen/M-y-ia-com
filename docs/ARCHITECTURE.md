@@ -1,6 +1,6 @@
 # ARCHITECTURE — ALDETIC IA
 
-> Version : Lots 4/5 + surfaces plateforme (code, builder, recherche, agents, compte, facturation, API Center) · Date : 2026-12-17
+> Version : Lot 8 (médias, knowledge, workflow, analytics, admin) · Date : 2026-12-17
 
 ## 1. Objectif
 
@@ -61,9 +61,17 @@ Client -> `/login` -> `POST /api/auth/sign-in` (ou `/api/auth/oauth/[provider]`)
 `credit_ledger` : `grant|purchase|hold|capture|release|refund`. Solde = somme. Hold avant action coûteuse, capture après succès, release sur échec. La réduction pure est implémentée dans `packages/billing/src/ledger.ts` (idempotence par identifiant, validation Zod) et testée en amont de la migration Supabase. Tant que la table n’existe pas, `/api/billing/config` renvoie `balance: null`.
 
 ### Surfaces plateforme
-- `/api/integrations` expose uniquement la présence des variables serveur (jamais leur valeur) ; `/api/account` expose l’identité Supabase réelle et applique les changements via Auth.
+- `/api/integrations` expose uniquement la présence des variables serveur (jamais leur valeur) ; `/api/integrations/media` expose les capacités médias (booléens/motifs) sans secret.
+- `/api/account` expose l’identité Supabase réelle et applique les changements via Auth.
 - `/api/billing/config` expose plans et état des processeurs ; aucun checkout n’est affiché sans configuration réelle.
 - `app/manifest.ts` + `public/icon.svg` fournissent le manifeste PWA de base. Les tests navigateur et l’installabilité restent à valider en CI.
+
+### Médias, Knowledge, Workflow, Analytics, Admin
+- **Médias** : `/api/media/image` prépare une requête fournisseur réelle uniquement quand une clé serveur est présente, après validation Zod et modération. Les studios audio/voix/documents/vidéo/musique exposent des actions locales réelles (Canvas, SpeechSynthesis, SpeechRecognition, MediaRecorder, téléchargement) sans appel réseau.
+- **Knowledge** : import texte, segmentation, score lexical et sources dans le processus serveur courant. Les embeddings vectoriels et la persistance restent BLOQUÉS sans base/intégration.
+- **Workflow** : `POST /api/workflow/run` exécute les étapes `input/template/ai/output` en SSE. Les étapes IA passent par le gateway `@aldetic/ai` (env-gaté) ; aucune exécution externe n’est simulée.
+- **Analytics** : store en mémoire limité au processus serveur, alimenté par les routes réelles. Pas de persistance, pas de coût inventé.
+- **Admin** : la session Supabase est vérifiée côté serveur, puis `rpc('is_admin')` décide. La liste des utilisateurs utilise `SUPABASE_SERVICE_ROLE_KEY` côté serveur uniquement. Un indicateur client n’est jamais accepté.
 
 ### Jobs longs
 Route handler enfile dans BullMQ -> worker exécute (sandbox/media/indexation) -> statut en base + Realtime -> UI.

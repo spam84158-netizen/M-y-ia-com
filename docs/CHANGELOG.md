@@ -105,6 +105,31 @@
 - Jetons développeur, workflows, analytics, admin complet et durcissement final restent PLANIFIÉS/BLOQUÉS avec raison.
 
 
+
+## Lot 8 — Multimédia, Knowledge, Workflow, Analytics, Admin (2026-12-17)
+
+### Ajouté
+- Fondations pures (`apps/web/src/lib`) : catalogue des capacités médias et statuts env-gatés, adaptateurs serveur préparés (OpenAI Images, Hugging Face Inference, Replicate) avec validation Zod/modération, générateur de documents local, store analytics volatile borné, garde admin serveur basée sur `public.is_admin()`, utilitaires Knowledge (import texte, segmentation, score lexical) et schéma Workflow + rendu template.
+- APIs : `GET /api/integrations/media`, `POST /api/media/image` (503 sans clé, jamais de média simulé), `GET|POST /api/knowledge`, `POST /api/knowledge/query`, `POST /api/knowledge/delete`, `POST /api/workflow/run` (SSE), `GET /api/analytics`, `GET /api/admin` (session Supabase + `public.is_admin()`, liste utilisateurs via service role uniquement côté serveur).
+- UI : `/studios/image` (édition canvas locale + génération serveur env-gatée), `/studios/audio` (SpeechSynthesis/SpeechRecognition navigateur + documents TXT/MD/JSON/HTML réels), `/studios/video` et `/studios/music` (export WebM local réel via MediaRecorder, génération modèle BLOQUÉE sans clé), `/knowledge` (import/recherche sourcée, mémoire volatile), `/workflows` (exécution séquentielle réelle), `/analytics` (métriques du processus courant), `/admin` (contrôle d’accès réel).
+- Tests Vitest ajoutés : adaptateurs/capacités médias, générateur de documents, Knowledge (texte/store), Workflow schéma/template, analytics store, garde admin.
+- Documentation/statuts : `docs/FEATURES.md`, `docs/PLAN.md`, `docs/API.md`, `docs/INTEGRATIONS.md`, `docs/ARCHITECTURE.md`, `docs/VISUAL_AUDIT.md`, API Center et smoke Playwright mis à jour (tests non exécutés localement).
+
+### Vérifications exécutées (réelles)
+- `pnpm -r --workspace-concurrency=1 run typecheck` : **RÉUSSI**.
+- `pnpm -r --workspace-concurrency=1 run lint` : **RÉUSSI**.
+- `pnpm test` : **NON EXÉCUTÉ localement** (contrainte utilisateur/Termux). Tests Vitest ajoutés pour CI.
+- `pnpm build`, Playwright, captures `docs/screens/` : **NON EXÉCUTÉS localement** (contrainte utilisateur/Termux). CI requise.
+
+### Audit visuel
+- Inspection statique complète des pages/composants/tokens réalisée (`docs/VISUAL_AUDIT.md`).
+- **Validation visuelle réelle BLOQUÉE sur cet appareil** : aucun navigateur installé ; `playwright install chromium` échoue avec `Unsupported platform: android` ; `pnpm dev` (turbo) échoue (`unexpected e_type: 2`) et `next dev` direct démarre sans moteur graphique disponible. Aucun correctif de design appliqué sans preuve visuelle.
+
+### Blocages honnêtes
+- Aucune clé média/IA/recherche, aucun projet Supabase/service role, aucun Stripe/Mobile Money, aucun Redis, aucun sandbox : fonctionnalités concernées DÉVELOPPÉES mais non CONNECTÉES/OPÉRATIONNELLES.
+- Knowledge/Analytics restent volatils (processus serveur) : persistance BLOQUÉE sans base.
+- Push GitHub non tenté (authentification non confirmée sur cet appareil ; tentative précédente : `fatal: could not read Username for 'https://github.com': terminal prompts disabled`). Aucun commit réécrit.
+
 ## Finalisation Model Center (2026-12-17)
 
 ### Ajouté

@@ -87,3 +87,35 @@ test('PWA manifest is served', async ({ request }) => {
   expect(manifest.name).toBe('ALDETIC IA');
   expect(manifest.display).toBe('standalone');
 });
+
+test('media studios, knowledge, workflow, analytics and admin render', async ({ page }) => {
+  for (const [path, heading] of [
+    ['/studios/image', 'Image'],
+    ['/studios/audio', 'Audio et documents'],
+    ['/studios/video', 'Vidéo'],
+    ['/studios/music', 'Musique'],
+    ['/knowledge', 'Base de connaissances'],
+    ['/workflows', 'Workflow Studio'],
+    ['/analytics', 'Analytics'],
+    ['/admin', 'Admin'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: heading }).first()).toBeVisible();
+  }
+});
+
+test('media capabilities expose booleans only', async ({ request }) => {
+  const response = await request.get('/api/integrations/media');
+  expect(response.ok()).toBeTruthy();
+  const body = (await response.json()) as { capabilities: Array<{ id: string; available: boolean; reason: string }> };
+  expect(body.capabilities.some((item) => item.id === 'image-generation')).toBeTruthy();
+  expect(body.capabilities.every((item) => typeof item.available === 'boolean')).toBeTruthy();
+});
+
+test('analytics exposes real process-local metrics', async ({ request }) => {
+  const response = await request.get('/api/analytics');
+  expect(response.ok()).toBeTruthy();
+  const body = (await response.json()) as { total: number; scope: string };
+  expect(body.total).toBeGreaterThanOrEqual(0);
+  expect(body.scope).toContain('processus serveur');
+});

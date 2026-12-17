@@ -9,6 +9,7 @@ Toutes les routes et composantsstructurants ont été lus source par source avan
 - `/`, `/chat`, `/code`, `/builder`, `/research`, `/agents`, `/models`, `/dev/components`
 - `/api-center`, `/login`, `/reset-password`, `/not-found`
 - `/settings`, `/settings/status`, `/settings/account`, `/settings/billing`, `/settings/security`
+- `/studios/image`, `/studios/audio`, `/studios/video`, `/studios/music`, `/knowledge`, `/workflows`, `/analytics`, `/admin`
 - `[...module]/page.tsx` (états honnêtes des modules non construits)
 - `layout.tsx`, `app-shell.tsx`, `command-palette.tsx`, `chat-workspace.tsx`
 - `globals.css`, `packages/ui/src/tokens.css`, `status-badge.tsx`

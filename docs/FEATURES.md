@@ -1,73 +1,76 @@
 # FEATURES — ALDETIC IA
 
 > Registre lisible des fonctionnalités. La source de vérité exécutable est `packages/config/src/features.ts`.
-> Dernière mise à jour : 2026-12-17 (Lots 4/5 — AI Code, Builder, Deep Research, Agent Studio, modération).
+> Dernière mise à jour : 2026-12-17 (Lot 8 — Multimédia, Knowledge, Workflow, Analytics, Admin).
 
 ## Légende
+
 - **PLANIFIÉ** : non construit.
-- **DÉVELOPPÉ** : code présent, non branché à un service réel.
+- **DÉVELOPPÉ** : code présent, non branché à un service externe.
 - **BRANCHÉ** : service réel connecté.
 - **OPÉRATIONNEL** : branché + tests d'acceptation passés.
 - **BLOQUÉ** : dépendance manquante (clé, infra, autorisation) — raison indiquée.
+
+Les quatre états de validation sont distincts et ne sont pas interchangeables : **Développée**, **Testée**, **Connectée**, **Opérationnelle en production**.
 
 ## État des modules
 
 | Module | Groupe | Statut | Raison / note |
 |---|---|---|---|
-| Chat | Créer | DÉVELOPPÉ | UI + API SSE `/api/chat` réelles. BLOQUÉ sans clé fournisseur (OPENAI/GOOGLE/GROQ/etc.). |
-| Code | Créer | DÉVELOPPÉ | Workspace IA réel (`/api/chat`, tâche `code`) + éditeur/export local. Sandbox, exécution et tests automatiques BLOQUÉS (aucun sandbox configuré). |
-| Builder | Créer | DÉVELOPPÉ | Génération réelle d’une structure de fichiers via le gateway + export local. Déploiement/exécution automatiques BLOQUÉS. |
-| Deep Research | Créer | DÉVELOPPÉ | API/UI recherche + synthèse IA. Sources réelles uniquement avec `TAVILY_API_KEY`, `BRAVE_SEARCH_API_KEY` ou `SERPER_API_KEY` ; sans clé IA, la synthèse est BLOQUÉE. |
-| Image | Médias | PLANIFIÉ | Lot 6. Fournisseur requis. |
-| Vidéo | Médias | PLANIFIÉ | Lot 6. Fournisseur requis. |
-| Audio | Médias | PLANIFIÉ | Lot 6. Fournisseur requis. |
-| Voix | Médias | PLANIFIÉ | Lot 6. Fournisseur requis. |
-| Musique | Médias | PLANIFIÉ | Lot 6. Fournisseur requis. |
-| Documents | Médias | PLANIFIÉ | Lot 6. |
-| Model Center | Intelligence | DÉVELOPPÉ | Registre + statuts réels via `/api/models` et comparateur 2 modèles via `/api/compare`. Vote arène persisté BLOQUÉ sans base. |
-| Agent Studio | Intelligence | DÉVELOPPÉ | Exécution d’agents via gateway réel (plan/exécution/limites). Outils externes (shell, navigateur, DB, déploiement, paiements) BLOQUÉS. |
-| Knowledge & Memory | Intelligence | PLANIFIÉ | Lot 5. |
+| Chat | Créer | DÉVELOPPÉ | UI + API SSE `/api/chat` réelles. BLOQUÉ sans clé fournisseur. |
+| Code | Créer | DÉVELOPPÉ | Workspace IA réel + éditeur/export local. Sandbox/exécution/tests auto BLOQUÉS. |
+| Builder | Créer | DÉVELOPPÉ | Génération de structure de fichiers + export local. Déploiement auto BLOQUÉ. |
+| Deep Research | Créer | DÉVELOPPÉ | Sources réelles uniquement avec clé recherche ; synthèse IA BLOQUÉE sans clé IA. |
+| Image | Médias | DÉVELOPPÉ | Édition locale réelle (canvas) + génération via adaptateurs OpenAI/Hugging Face. Génération BLOQUÉE sans clé serveur. |
+| Vidéo | Médias | DÉVELOPPÉ | Export WebM réel via canvas/MediaRecorder. Génération par modèle BLOQUÉE sans clé. |
+| Audio | Médias | DÉVELOPPÉ | Synthèse vocale et transcription navigateur réelles ; repli serveur BLOQUÉ sans `HF_API_TOKEN`. |
+| Voix | Médias | DÉVELOPPÉ | Voix réellement détectées sur l’appareil via SpeechSynthesis ; clonage BLOQUÉ sans fournisseur. |
+| Musique | Médias | DÉVELOPPÉ | Export WebM local réel ; génération musicale par modèle BLOQUÉE sans clé. |
+| Documents | Médias | DÉVELOPPÉ | TXT/MD/JSON/HTML générés réellement dans le navigateur. PDF/DOCX/PPTX/XLSX BLOQUÉS sans bibliothèque dédiée. |
+| Model Center | Intelligence | DÉVELOPPÉ | Registre + statuts réels + comparateur 2 modèles. Vote arène persisté BLOQUÉ sans base. |
+| Agent Studio | Intelligence | DÉVELOPPÉ | Exécution d’agents via gateway réel. Outils externes BLOQUÉS. |
+| Knowledge & Memory | Intelligence | DÉVELOPPÉ | Import réel de documents texte, segmentation et recherche lexicale sourcée. Persistance et embeddings vectoriels BLOQUÉS. |
 | Data | Intelligence | PLANIFIÉ | Horizon. |
 | Translate | Intelligence | PLANIFIÉ | Horizon. |
 | Browser | Intelligence | PLANIFIÉ | Horizon. |
-| Workflow | Automatiser | PLANIFIÉ | Lot 7. |
-| Automation | Automatiser | PLANIFIÉ | Lot 7. |
+| Workflow | Automatiser | DÉVELOPPÉ | Exécution séquentielle réelle (entrée/template/IA/sortie) via SSE. Étapes IA BLOQUÉES sans fournisseur ; déclencheurs/persistance BLOQUÉS. |
+| Automation | Automatiser | PLANIFIÉ | Horizon. |
 | Deploy | Automatiser | PLANIFIÉ | Horizon. |
-| Team | Collaborer | PLANIFIÉ | Lot 1/7. |
+| Team | Collaborer | PLANIFIÉ | Horizon. |
 | Project Manager | Collaborer | PLANIFIÉ | Horizon. |
-| API Center | Plateforme | DÉVELOPPÉ | Statuts d’intégration serveur (présence uniquement) + endpoints réels. Jetons développeur BLOQUÉS. |
-| Security | Plateforme | DÉVELOPPÉ | Session Supabase réelle + déconnexion. MFA/appareils/audit BLOQUÉS sans config serveur. |
-| Analytics | Plateforme | PLANIFIÉ | Lot 7. |
-| Settings | Plateforme | DÉVELOPPÉ | Navigation entre statut, compte, facturation, sécurité et API Center. |
-| Account | Plateforme | DÉVELOPPÉ | Identité/e-mail/mot de passe via Supabase Auth ; réinitialisation par lien. BLOQUÉ sans projet Supabase. |
-| Billing | Plateforme | DÉVELOPPÉ | Plans publics USD + état des paiements. Solde/factures BLOQUÉS sans `credit_ledger` et processeur. |
-| Admin | Plateforme | PLANIFIÉ | Lot 7. |
+| API Center | Plateforme | DÉVELOPPÉ | Catalogue des intégrations (présence uniquement) + endpoints réels. Jetons développeur BLOQUÉS. |
+| Security | Plateforme | DÉVELOPPÉ | Session Supabase réelle. MFA/appareils/audit BLOQUÉS sans config serveur. |
+| Analytics | Plateforme | DÉVELOPPÉ | Métriques réelles du processus serveur courant. Persistance, coûts et agrégation multi-instances BLOQUÉS. |
+| Settings | Plateforme | DÉVELOPPÉ | Statut, compte, facturation, sécurité, API Center. |
+| Account | Plateforme | DÉVELOPPÉ | Identité Supabase Auth réelle. BLOQUÉ sans projet Supabase. |
+| Billing | Plateforme | DÉVELOPPÉ | Plans publics USD + état des paiements. Solde/factures BLOQUÉS sans ledger et processeur. |
+| Admin | Plateforme | DÉVELOPPÉ | Accès vérifié par `public.is_admin()` côté serveur, utilisateurs réels via service role, statut des modèles. Rôles/modération/audit BLOQUÉS. |
 
 ## Blocages environnement
-- **Supabase non configuré** (`NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` absentes) : auth, DB, RLS, storage BLOQUÉS — voir `docs/AUTH.md`.
-- **Redis non configuré** (`REDIS_URL` absent) : worker BullMQ inerte, jobs BLOQUÉS.
-- **Clés fournisseurs IA absentes** : tous les providers BLOQUÉS (aucun faux modèle). Chat/Code/Builder/Research/Agents sont DÉVELOPPÉS mais non OPÉRATIONNELS sans clé serveur.
-- **Recherche web non configurée** (`TAVILY_API_KEY`, `BRAVE_SEARCH_API_KEY`, `SERPER_API_KEY` absentes) : Deep Research ne peut pas afficher de sources vérifiées ; aucun résultat n’est inventé.
+
+- **Supabase non configuré** (`NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` absentes) : auth, DB, RLS, storage et admin BLOQUÉS.
+- **Service role absent** (`SUPABASE_SERVICE_ROLE_KEY`) : la liste réelle des utilisateurs de `/admin` est BLOQUÉE, même si `public.is_admin()` autorise l’accès.
+- **Clés médias absentes** (`HF_API_TOKEN`, `OPENAI_API_KEY`, `REPLICATE_API_TOKEN`) : génération image/vidéo/musique/transcription serveur BLOQUÉE. Les outils locaux restent réels.
+- **Redis absent** (`REDIS_URL`) : worker BullMQ inerte, jobs BLOQUÉS.
+- **Clés fournisseurs IA absentes** : chat/code/builder/recherche/agents/workflow IA non CONNECTÉS.
+- **Recherche web non configurée** (`TAVILY_API_KEY`, `BRAVE_SEARCH_API_KEY`, `SERPER_API_KEY`) : aucune source inventée.
 - **Stripe/Mobile Money non configurés** : paiements BLOQUÉS.
-- **Navigateurs Playwright non installés sur Termux Android** : exécution e2e BLOQUÉE localement; tests e2e fournis pour CI Linux.
+- **Navigateurs Playwright absents sur Termux Android** : e2e et audit visuel BLOQUÉS localement (`docs/VISUAL_AUDIT.md`).
 - **Docker absent** : sandbox BLOQUÉ.
 
 ## Matrice de vérité par fonctionnalité
 
-Les quatre états sont distincts : **Développée** (code présent), **Testée** (contrôles/tests exécutés), **Connectée** (service réel branché), **Opérationnelle en production** (acceptation validée en production).
-
 | Fonctionnalité | Développée | Testée | Connectée | Opérationnelle en production |
 |---|---|---|---|---|
-| Chat | Oui | Partiellement (typecheck/lint locaux, tests Vitest en CI) | Non sans clé IA | Non |
-| Code | Oui | Partiellement (typecheck/lint locaux) | Non sans clé IA | Non |
-| Builder | Oui | Partiellement (typecheck/lint locaux) | Non sans clé IA | Non |
-| Deep Research | Oui | Partiellement (typecheck/lint locaux) | Non sans clé recherche + IA | Non |
-| Agent Studio | Oui | Partiellement (typecheck/lint locaux) | Non sans clé IA | Non |
+| Chat / Code / Builder / Agents / Research | Oui | Partiellement (typecheck/lint locaux, Vitest en CI) | Non sans clés IA/recherche | Non |
 | Model Center | Oui | Partiellement (typecheck/lint locaux) | Non sans clé IA | Non |
-| Compte / Sécurité | Oui | Partiellement (typecheck/lint locaux) | Non sans Supabase | Non |
-| Abonnement / crédits | Oui (plans + logique ledger pure) | Partiellement (tests unitaires fournis en CI) | Non sans paiement/ledger migré | Non |
-| API Center | Oui | Partiellement (typecheck/lint locaux, test des statuts) | Non (jetons non émis) | Non |
-| Paramètres / statuts | Oui | Partiellement (typecheck/lint locaux) | Oui (registre local) | Non (acceptation production requise) |
+| Image (édition locale) | Oui | Partiellement (tests unitaires fournis) | Oui (API Canvas navigateur) | Non (e2e CI requise) |
+| Image / Vidéo / Musique (génération modèle) | Oui (adaptateurs prêts) | Partiellement (tests unitaires des adaptateurs) | Non sans clé serveur | Non |
+| Audio / Voix / Documents (navigateurs) | Oui | Partiellement (tests unitaires documents + typecheck/lint) | Oui (API navigateur réelles) | Non (e2e CI requise) |
+| Knowledge & RAG | Oui | Partiellement (tests unitaires fournis, non exécutés localement) | Oui (documents fournis par l’utilisateur) | Non (persistance absente) |
+| Workflow | Oui | Partiellement (tests unitaires schéma/template) | Partiellement (étapes locales ; IA sans clé BLOQUÉE) | Non |
+| Analytics | Oui | Partiellement (tests unitaires du store) | Oui (événements serveur réels, volatils) | Non (persistance absente) |
+| Admin | Oui | Partiellement (tests du garde + typecheck/lint) | Non sans Supabase/service role | Non |
+| Compte / Sécurité / Facturation / API Center | Oui | Partiellement (typecheck/lint, tests unitaires en CI) | Non sans Supabase/paiement | Non |
 
-`pnpm test`, `pnpm build` et Playwright n’ont pas été exécutés sur ce téléphone : leur résultat n’est donc pas revendiqué ici.
-
+`pnpm test`, `pnpm build`, Playwright et les captures `docs/screens/` n’ont pas été exécutés sur ce téléphone : leur résultat n’est pas revendiqué ici.

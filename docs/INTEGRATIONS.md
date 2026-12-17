@@ -14,6 +14,16 @@ Sans clé, les routes IA renvoient une erreur `503` explicite : aucun texte n’
 
 Une seule clé active suffit : `TAVILY_API_KEY`, `BRAVE_SEARCH_API_KEY` ou `SERPER_API_KEY`. Le premier fournisseur configuré est utilisé. Sans clé, `/research` indique qu’aucune source vérifiée n’est disponible et ne fabrique pas de citations.
 
+## Médias
+
+- **Génération image** : `HF_API_TOKEN` (quota gratuit Hugging Face Inference selon le compte) ou `OPENAI_API_KEY`. Modèles optionnels : `HF_IMAGE_MODEL`.
+- **Génération vidéo** : `HF_API_TOKEN` avec `HF_VIDEO_MODEL`, ou `REPLICATE_API_TOKEN` avec `REPLICATE_VIDEO_MODEL`.
+- **Génération musicale** : `HF_API_TOKEN` avec `HF_MUSIC_MODEL`, ou `REPLICATE_API_TOKEN` avec `REPLICATE_MUSIC_MODEL`.
+- **Transcription serveur** : `HF_API_TOKEN` avec `HF_TRANSCRIPTION_MODEL` (repli quand `SpeechRecognition` n’existe pas dans le navigateur).
+- **Knowledge / RAG** : `OPENAI_API_KEY` + `OPENAI_EMBEDDING_MODEL` pour les embeddings ; sans clé, la recherche lexicale locale reste réelle et les embeddings restent BLOQUÉS.
+
+Sans ces variables, `/api/integrations/media` indique `available: false` avec une raison. L’édition d’image, la synthèse vocale, la transcription navigateur et la génération de documents TXT/MD/JSON/HTML restent disponibles localement, sans secret.
+
 ## Authentification
 
 `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` sont requis. `SUPABASE_SERVICE_ROLE_KEY` reste exclusivement serveur. Voir `docs/AUTH.md`.

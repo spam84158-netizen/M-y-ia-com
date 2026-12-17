@@ -20,6 +20,15 @@ const ENDPOINTS = [
   { method: 'GET', path: '/api/auth/session', description: 'État de session (configuration incluse).' },
   { method: 'GET', path: '/api/billing/config', description: 'Plans, périodes et état des processeurs de paiement.' },
   { method: 'GET', path: '/api/integrations', description: 'Présence des variables d’environnement (sans valeurs).' },
+  { method: 'GET', path: '/api/integrations/media', description: 'Capacités médias (booléens et motifs, jamais de secrets).' },
+  { method: 'POST', path: '/api/media/image', description: 'Génération d’image via adaptateur serveur env-gaté (modération + Zod).' },
+  { method: 'GET', path: '/api/knowledge', description: 'État réel de la base Knowledge (documents importés, segments).' },
+  { method: 'POST', path: '/api/knowledge', description: 'Import d’un document texte réel, découpé en segments.' },
+  { method: 'POST', path: '/api/knowledge/query', description: 'Recherche lexicale sourcée dans les documents importés.' },
+  { method: 'POST', path: '/api/knowledge/delete', description: 'Suppression d’un document et de ses segments.' },
+  { method: 'POST', path: '/api/workflow/run', description: 'Exécution séquentielle d’un workflow (SSE).' },
+  { method: 'GET', path: '/api/analytics', description: 'Métriques réelles du processus serveur courant.' },
+  { method: 'GET', path: '/api/admin', description: 'Contrôle public.is_admin() + liste réelle des utilisateurs via service role.' },
 ] as const;
 
 export default function ApiCenterPage() {
