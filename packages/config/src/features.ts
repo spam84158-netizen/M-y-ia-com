@@ -51,7 +51,7 @@ export const FEATURES: FeatureDefinition[] = [
   // Intelligence
   { id: 'model-center', name: 'Model Center', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Registre réel + comparateur de deux modèles via appels parallèles. Vote arène persisté BLOQUÉ sans base sécurisée.', href: '/models' },
   { id: 'agent-studio', name: 'Agent Studio', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Exécution d’agents via gateway IA réel (plan/exécution/limites). Outils externes (shell/web/deploy/DB) BLOQUÉS sans intégrations.', href: '/agents' },
-  { id: 'knowledge', name: 'Knowledge & Memory', group: 'Intelligence', status: 'PLANIFIÉ', description: 'RAG, collections de documents et mémoire utilisateur contrôlable.', href: '/knowledge' },
+  { id: 'knowledge', name: 'Knowledge & Memory', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Import réel de documents texte, segmentation et recherche lexicale sourcée. Mémoire volatile et embeddings vectoriels BLOQUÉS sans base/intégration.', href: '/knowledge' },
   { id: 'data', name: 'Data', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Analyse de données et tableaux.', href: '/data' },
   { id: 'translate', name: 'Translate', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Traduction et localisation.', href: '/translate' },
   { id: 'browser', name: 'Browser', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Navigation web automatisée avec garde-fous SSRF.', href: '/browser' },
