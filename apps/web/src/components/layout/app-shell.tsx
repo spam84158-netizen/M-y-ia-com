@@ -6,10 +6,8 @@ import * as React from 'react';
 import {
   ChevronLeft,
   ChevronRight,
-  Command,
   Menu,
   Moon,
-  Plus,
   Search,
   Sun,
   X,

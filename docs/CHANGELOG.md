@@ -16,9 +16,9 @@
 - CI GitHub Actions (typecheck, lint, test, build).
 
 ### Vérifications exécutées (réelles)
-- `pnpm install` (concurrence 1) : **ÉCHEC (bloquant environnement)** — `ERR_PNPM_ENOSPC` (no space left on device) sur Termux Android. Disque plein (`/data` 52G utilisé, 9.1M dispo). `pnpm-lock.yaml` non généré, `node_modules` partiel (235M).
-- `pnpm typecheck` : **NON EXÉCUTÉ** — bloqué car installation incomplète + espace disque insuffisant. À exécuter en CI / machine avec espace libre.
-- `pnpm lint` : **NON EXÉCUTÉ** — bloqué car installation incomplète + espace disque insuffisant. À exécuter en CI / machine avec espace libre.
+- `pnpm install` (concurrence 1) : **RÉUSSI** après libération d'espace (suppression `node_modules` partiel local). `pnpm-lock.yaml` généré. (Avertissement non bloquant: build natif `msgpackr-extract` échoue sur Android/Termux, install terminée.)
+- `pnpm -r --workspace-concurrency=1 run typecheck` : **RÉUSSI** (billing, config, db, ai, ui, web, worker).
+- `pnpm -r --workspace-concurrency=1 run lint` : **RÉUSSI** après corrections lint (imports/types inutilisés).
 - `pnpm test` : **NON EXÉCUTÉ** (hors périmètre demandé sur ce téléphone).
 - `pnpm build` : **NON EXÉCUTÉ** (hors périmètre demandé sur ce téléphone; CI GitHub Actions).
 - Playwright/e2e : **NON EXÉCUTÉ** (hors périmètre demandé sur ce téléphone; navigateurs/CI Linux).

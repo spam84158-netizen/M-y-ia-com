@@ -31,9 +31,11 @@ export interface FeatureDefinition {
   href: string;
 }
 
+export const GROUP_ORDER: FeatureGroup[] = ['Créer', 'Médias', 'Intelligence', 'Automatiser', 'Collaborer', 'Plateforme'];
+
 export const FEATURES: FeatureDefinition[] = [
   // Créer
-  { id: 'chat', name: 'Chat', group: 'Créer', status: 'PLANIFIÉ', description: 'Conversations multi-IA avec streaming, pièces jointes et historique.', href: '/chat' },
+  { id: 'chat', name: 'Chat', group: 'Créer', status: 'DÉVELOPPÉ', description: 'Chat streaming réel via /api/chat (SSE) avec sélection de modèle. BLOQUÉ sans clé fournisseur configurée côté serveur.', href: '/chat' },
   { id: 'code', name: 'Code', group: 'Créer', status: 'PLANIFIÉ', description: 'Workspace de code avec agent, diffs validables et sandbox.', href: '/code' },
   { id: 'builder', name: 'Builder', group: 'Créer', status: 'PLANIFIÉ', description: 'Génération de projets exécutables à partir d’une description.', href: '/builder' },
   { id: 'deep-research', name: 'Deep Research', group: 'Créer', status: 'PLANIFIÉ', description: 'Recherche web sourcée avec rapport et citations vérifiables.', href: '/research' },
@@ -47,7 +49,7 @@ export const FEATURES: FeatureDefinition[] = [
   { id: 'documents', name: 'Documents', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération de PDF, DOCX, PPTX, XLSX.', href: '/studio/documents' },
 
   // Intelligence
-  { id: 'model-center', name: 'Model Center', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Registre des modèles, capacités vérifiées, comparateur et arena.', href: '/models' },
+  { id: 'model-center', name: 'Model Center', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Registre modèles/fournisseurs réel (statut env). Comparateur/arena non implémentés.', href: '/models' },
   { id: 'agent-studio', name: 'Agent Studio', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Configuration d’agents, outils, budgets et exécutions.', href: '/agents' },
   { id: 'knowledge', name: 'Knowledge & Memory', group: 'Intelligence', status: 'PLANIFIÉ', description: 'RAG, collections de documents et mémoire utilisateur contrôlable.', href: '/knowledge' },
   { id: 'data', name: 'Data', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Analyse de données et tableaux.', href: '/data' },

@@ -14,7 +14,7 @@
 
 | Module | Groupe | Statut | Raison / note |
 |---|---|---|---|
-| Chat | Créer | PLANIFIÉ | Lot 2. |
+| Chat | Créer | DÉVELOPPÉ | UI + API SSE `/api/chat` réelles. BLOQUÉ sans clé fournisseur (OPENAI/GOOGLE/GROQ/etc.). |
 | Code | Créer | PLANIFIÉ | Lot 4. |
 | Builder | Créer | PLANIFIÉ | Lot 4. |
 | Deep Research | Créer | PLANIFIÉ | Lot 5. |
@@ -24,7 +24,7 @@
 | Voix | Médias | PLANIFIÉ | Lot 6. Fournisseur requis. |
 | Musique | Médias | PLANIFIÉ | Lot 6. Fournisseur requis. |
 | Documents | Médias | PLANIFIÉ | Lot 6. |
-| Model Center | Intelligence | PLANIFIÉ | Lot 2. |
+| Model Center | Intelligence | DÉVELOPPÉ | Registre + statuts réels via `/api/models`. Comparateur/arena à faire. |
 | Agent Studio | Intelligence | PLANIFIÉ | Lot 5. |
 | Knowledge & Memory | Intelligence | PLANIFIÉ | Lot 5. |
 | Data | Intelligence | PLANIFIÉ | Horizon. |
