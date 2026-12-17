@@ -222,9 +222,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="text-[var(--text-2)]">Crédits</span>
                 <span className="font-medium text-[var(--text-0)]">—</span>
               </div>
-              <div className="ml-1 flex size-8 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[var(--bg-2)] text-[12px] font-medium text-[var(--text-1)]">
+              <Link
+                href="/login"
+                title="Connexion"
+                aria-label="Connexion"
+                className="ml-1 flex size-8 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[var(--bg-2)] text-[12px] font-medium text-[var(--text-1)] hover:border-[var(--accent)] hover:text-[var(--text-0)]"
+              >
                 A
-              </div>
+              </Link>
             </div>
           </header>
 

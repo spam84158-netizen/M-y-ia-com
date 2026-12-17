@@ -1,7 +1,7 @@
 # FEATURES — ALDETIC IA
 
 > Registre lisible des fonctionnalités. La source de vérité exécutable est `packages/config/src/features.ts`.
-> Dernière mise à jour : 2026-12-17 (Lot 0).
+> Dernière mise à jour : 2026-12-17 (Lot 2 — gateway IA + auth préparée).
 
 ## Légende
 - **PLANIFIÉ** : non construit.
@@ -10,7 +10,7 @@
 - **OPÉRATIONNEL** : branché + tests d'acceptation passés.
 - **BLOQUÉ** : dépendance manquante (clé, infra, autorisation) — raison indiquée.
 
-## État Lot 0
+## État des modules
 
 | Module | Groupe | Statut | Raison / note |
 |---|---|---|---|
@@ -38,11 +38,11 @@
 | API Center | Plateforme | PLANIFIÉ | Lot 7. |
 | Security | Plateforme | PLANIFIÉ | Lot 1. |
 | Analytics | Plateforme | PLANIFIÉ | Lot 7. |
-| Settings | Plateforme | DÉVELOPPÉ | Shell de réglages + page statut réels. Auth/facturation non branchées. |
+| Settings | Plateforme | DÉVELOPPÉ | Page statut réels + lien `/login`. Auth Supabase codée (`docs/AUTH.md`), BLOQUÉE sans variables. Facturation non branchée. |
 | Admin | Plateforme | PLANIFIÉ | Lot 7. |
 
-## Blocages environnement (Lot 0)
-- **Supabase non configuré** (`NEXT_PUBLIC_SUPABASE_URL` / clés absentes) : auth, DB, RLS, storage BLOQUÉS.
+## Blocages environnement
+- **Supabase non configuré** (`NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` absentes) : auth, DB, RLS, storage BLOQUÉS — voir `docs/AUTH.md`.
 - **Redis non configuré** (`REDIS_URL` absent) : worker BullMQ inerte, jobs BLOQUÉS.
 - **Clés fournisseurs IA absentes** : tous les providers BLOQUÉS (aucun faux modèle).
 - **Stripe/Mobile Money non configurés** : paiements BLOQUÉS.

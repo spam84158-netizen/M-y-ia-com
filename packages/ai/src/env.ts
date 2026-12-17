@@ -5,7 +5,10 @@ export type ProviderId =
   | 'mistral'
   | 'groq'
   | 'deepseek'
-  | 'openrouter';
+  | 'openrouter'
+  | 'cerebras'
+  | 'together'
+  | 'fireworks';
 
 export interface ProviderEnv {
   id: ProviderId;
@@ -23,6 +26,9 @@ export const PROVIDERS: ProviderEnv[] = [
   { id: 'groq', name: 'Groq', envVar: 'GROQ_API_KEY', baseUrl: 'https://api.groq.com/openai/v1', kind: 'openai-compatible' },
   { id: 'deepseek', name: 'DeepSeek', envVar: 'DEEPSEEK_API_KEY', baseUrl: 'https://api.deepseek.com/v1', kind: 'openai-compatible' },
   { id: 'openrouter', name: 'OpenRouter', envVar: 'OPENROUTER_API_KEY', baseUrl: 'https://openrouter.ai/api/v1', kind: 'openai-compatible' },
+  { id: 'cerebras', name: 'Cerebras', envVar: 'CEREBRAS_API_KEY', baseUrl: 'https://api.cerebras.ai/v1', kind: 'openai-compatible' },
+  { id: 'together', name: 'Together AI', envVar: 'TOGETHER_API_KEY', baseUrl: 'https://api.together.ai/v1', kind: 'openai-compatible' },
+  { id: 'fireworks', name: 'Fireworks AI', envVar: 'FIREWORKS_API_KEY', baseUrl: 'https://api.fireworks.ai/inference/v1', kind: 'openai-compatible' },
 ];
 
 export function getProvider(id: string): ProviderEnv | undefined {

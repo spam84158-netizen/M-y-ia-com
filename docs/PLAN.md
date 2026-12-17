@@ -5,46 +5,63 @@
 ## Contexte d'exécution
 
 - Environnement : Termux Android (Node v24, pnpm 9). Pas de Docker, pas de Redis local, pas de navigateurs Playwright installés, pas de clés API fournisseurs/Supabase/Stripe.
-- Conséquence : on livre le code + config + tests exécutables localement (typecheck/lint/unit/build). Les intégrations externes sont implémentées de façon sûre et marquées **BLOQUÉ** tant que les secrets/infra manquent. Les e2e Playwright sont écrits mais l'exécution navigateur est BLOQUÉE sur cet environnement (voir CHANGELOG).
+- Conséquence : on livre le code + config + tests exécutables localement (typecheck/lint). Les intégrations externes sont implémentées de façon sûre et marquées **BLOQUÉ** tant que les secrets/infra manquent. Les e2e Playwright sont écrits mais l'exécution navigateur est BLOQUÉE localement (voir CHANGELOG).
+- Vérification locale autorisée par l'utilisateur : `pnpm typecheck` et `pnpm lint` uniquement. `pnpm test`, `pnpm build` et Playwright sont exécutés en CI GitHub Actions.
 
-## Lot 0 — Fondations (cible de cette session)
+## Lot 0 — Fondations
 
 - [x] Lire le livre, créer `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/PLAN.md`.
-- [ ] Monorepo pnpm + Turborepo (`apps/web`, `apps/worker`, `packages/*`).
-- [ ] Design tokens (`packages/ui/tokens.css`) + mapping Tailwind v4.
-- [ ] Composants UI de base (Button, Input, Badge, StatusBadge, Card-like surfaces, Skeleton, EmptyState, etc.) + page `/dev/components`.
-- [ ] App Next.js 15 (App Router) avec shell responsive (sidebar desktop, rail tablette, nav basse mobile), palette de commandes, thème sombre/clair.
-- [ ] Pages : Home (Intelligence Core), placeholders de statut honnêtes pour les 27 modules, `/settings/status`.
-- [ ] Registre de features `packages/config/src/features.ts`.
-- [ ] CI GitHub Actions. `.env.example`. docs CHANGELOG/FEATURES.
-- [ ] Exécuter typecheck/lint/test/build ; consigner résultats.
+- [x] Monorepo pnpm + Turborepo (`apps/web`, `apps/worker`, `packages/*`).
+- [x] Design tokens (`packages/ui/tokens.css`) + mapping Tailwind v4.
+- [x] Composants UI de base + page `/dev/components`.
+- [x] App Next.js 15 (App Router) avec shell responsive et palette de commandes.
+- [x] Pages Home, placeholders honnêtes, `/settings/status`.
+- [x] Registre de features `packages/config/src/features.ts`.
+- [x] CI GitHub Actions, `.env.example`, docs CHANGELOG/FEATURES.
+- [x] Install + typecheck + lint locaux réels (consignés dans CHANGELOG).
+- [ ] Build/test/e2e : délégués à CI (non exécutés localement sur instruction utilisateur).
 
 ## Lot 1 — Identité, orgs, navigation
-- Auth Supabase (email+mdp, Google, GitHub), profils, orgs/rôles, RLS, sessions.
-- BLOQUÉ ici sans projet Supabase/cles ; schéma SQL + code prêts.
+
+- [x] Routes Supabase Auth réelles (email+mdp, Google, GitHub, callback, config) + middleware.
+- [x] Page `/login` avec état honnête quand Supabase n'est pas configuré.
+- [x] Documentation de configuration `docs/AUTH.md`.
+- [ ] Projet Supabase, providers OAuth et variables d'environnement fournis par une action humaine autorisée → BLOQUÉ.
+- [ ] Profils/organisations/RLS à brancher après le projet Supabase → BLOQUÉ.
 
 ## Lot 2 — Intelligence
-- Gateway IA (`packages/ai`), adapters, router, streaming chat, Model Center, credit ledger.
-- BLOQUÉ sans clés fournisseurs ; mode démo local déterministe interdit (pas de faux). On fournit adapter + tests avec mocks.
+
+- [x] Gateway IA `packages/ai` : types, registre, providers/env, router, adapters OpenAI-compatible + Anthropic.
+- [x] API `/api/models`, `/api/health`, `/api/chat` (SSE), validation Zod.
+- [x] Pages `/chat` et `/models` avec statuts réels (aucune réponse simulée).
+- [x] Documentation `docs/PROVIDERS.md`.
+- [ ] Clés fournisseurs → BLOQUÉ ; aucun modèle marqué OPÉRATIONNEL sans clé et tests d'acceptation.
+- [ ] Crédits/quotas, modération, reprise SSE, pièces jointes, comparateur/arena → à faire.
 
 ## Lot 3 — Monétisation et modes
-- Stripe + Mobile Money, plans, quotas, mode Standard/Libre, modération hard-block.
-- BLOQUÉ sans clés Stripe/Mobile Money.
+
+- [ ] Stripe + Mobile Money, plans, quotas, mode Standard/Libre, modération hard-block.
+- [ ] BLOQUÉ sans clés Stripe/Mobile Money.
 
 ## Lot 4 — Développement
-- Workspace, AI Code, Builder, sandbox, GitHub, snapshots.
-- BLOQUÉ sans fournisseur sandbox/GitHub OAuth.
+
+- [ ] Workspace, AI Code, Builder, sandbox, GitHub, snapshots.
+- [ ] BLOQUÉ sans fournisseur sandbox/GitHub OAuth.
 
 ## Lot 5 — Agents, recherche, connaissances
-- Agent Studio, orchestrateur, Deep Research, Knowledge/RAG pgvector.
+
+- [ ] Agent Studio, orchestrateur, Deep Research, Knowledge/RAG pgvector.
 
 ## Lot 6 — Médias
-- Studios image/audio/voix/documents/vidéo/musique. BLOQUÉ sans fournisseurs médias.
+
+- [ ] Studios image/audio/voix/documents/vidéo/musique. BLOQUÉ sans fournisseurs médias.
 
 ## Lot 7 — Plateforme et production
-- API Center, workflows, analytics, admin, durcissement, docs finales.
+
+- [ ] API Center, workflows, analytics, admin, durcissement, docs finales.
 
 ## Stratégie de vérité
 
 - Toute fonctionnalité non câblée à un service réel reste `PLANIFIÉ` ou `BLOQUÉ` (avec raison). Aucune fausse donnée.
-- Les tests unitaires valident la logique pure (router, modération hard-block, credit ledger, feature registry). Les tests e2e sont fournis.
+- Les tests unitaires valident la logique pure (router, modération hard-block, credit ledger, feature registry). Les tests e2e sont fournis pour CI.
+- Un lot n'est considéré terminé qu'après vérification réelle, changelog, capture des écrans modifiés (CI) et commit conventionnel.

@@ -69,7 +69,7 @@ export const FEATURES: FeatureDefinition[] = [
   { id: 'api-center', name: 'API Center', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Clés API, usage, webhooks et documentation.', href: '/api-center' },
   { id: 'security', name: 'Security', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Sessions, appareils, audit et contrôles de sécurité.', href: '/settings/security' },
   { id: 'analytics', name: 'Analytics', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Métriques réelles d’usage, latence, coûts et erreurs.', href: '/analytics' },
-  { id: 'settings', name: 'Settings', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Préférences, compte, organisation et statut des fonctionnalités.', href: '/settings' },
+  { id: 'settings', name: 'Settings', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Préférences, statut des fonctionnalités et lien de connexion Supabase Auth (/login). Le compte détaillé reste à brancher.', href: '/settings' },
   { id: 'admin', name: 'Admin', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Administration plateforme (utilisateurs, plans, modèles, modération).', href: '/admin' },
 ];
 

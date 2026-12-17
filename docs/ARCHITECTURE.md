@@ -1,6 +1,6 @@
 # ARCHITECTURE — ALDETIC IA
 
-> Version : Lot 0 (fondations) · Date : 2026-12-17
+> Version : Lot 2 (gateway IA + auth préparée) · Date : 2026-12-17
 
 ## 1. Objectif
 
@@ -12,7 +12,7 @@ ALDETIC IA est une plateforme unifiée (chat multi-IA, code/builder, médias, pr
 - **Frontend** : Next.js 15 (App Router), React 19, TypeScript strict, Tailwind CSS v4. Design system maison (`packages/ui`) basé sur tokens CSS ; composants Radix/shadcn réhabillés (pas de valeurs par défaut).
 - **Backend** : Route Handlers Next.js (`apps/web/src/app/api`). Tâches longues déportées au worker (`apps/worker`) via BullMQ/Redis.
 - **Données** : Supabase (Postgres, Auth, RLS, Storage, Realtime) + pgvector. Migrations SQL versionnées dans `packages/db/migrations`. Client navigateur = anon key + RLS ; client serveur = service role uniquement côté serveur.
-- **IA** : Vercel AI SDK pour le streaming, couche `packages/ai` (adapters provider, registry, router, modération, fallback). SSE pour le chat.
+- **IA** : couche `packages/ai` (adapters provider, registry, router, modération, fallback). SSE pour le chat via `POST /api/chat` ; statuts réels via `/api/models` et `/api/health`. Les clés sont lues côté serveur uniquement.
 - **Paiements** : Stripe (cartes) + agrégateur Mobile Money configurable (CinetPay/Paystack/Flutterwave). Webhooks signés/idempotents.
 - **Sandbox** : exécution code utilisateur dans conteneur éphémère isolé (fournisseur tiers d'abord), jamais sur le serveur web.
 - **Observabilité** : Sentry + pino + table `usage_events`.
@@ -53,6 +53,9 @@ aldetic/
 
 ### Chat (SSE)
 Client -> `POST /api/chat` (auth + quota + modération entrée + hold crédits) -> router choisit modèle -> adapter stream -> chunks SSE -> modération sortie -> capture crédits + `usage_events` -> persistance message.
+
+### Authentification
+Client -> `/login` -> `POST /api/auth/sign-in` (ou `/api/auth/oauth/[provider]`) -> Supabase Auth (cookies via `@supabase/ssr`) -> middleware rafraîchit la session. `GET /api/auth/config` expose uniquement le statut, jamais de secret. Voir `docs/AUTH.md`.
 
 ### Crédits (append-only)
 `credit_ledger` : `grant|purchase|hold|capture|release|refund`. Solde = somme. Hold avant action coûteuse, capture après succès, release sur échec.
