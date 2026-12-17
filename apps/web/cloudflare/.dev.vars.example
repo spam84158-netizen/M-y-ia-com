@@ -1,0 +1,4 @@
+# Variables locales pour `pnpm preview:cloudflare` uniquement.
+# Copier vers `.dev.vars` (ignoré par Git) puis renseigner localement.
+# Ne jamais committer de valeur réelle ni de clé d'API.
+NEXTJS_ENV=development

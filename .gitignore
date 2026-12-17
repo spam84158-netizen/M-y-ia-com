@@ -29,3 +29,7 @@ test-results
 *.tsbuildinfo
 next-env.d.ts
 .swc
+
+# cloudflare (configuration secondaire)
+.open-next/
+.dev.vars

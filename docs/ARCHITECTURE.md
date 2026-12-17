@@ -73,6 +73,10 @@ Client -> `/login` -> `POST /api/auth/sign-in` (ou `/api/auth/oauth/[provider]`)
 - **Analytics** : store en mémoire limité au processus serveur, alimenté par les routes réelles. Pas de persistance, pas de coût inventé.
 - **Admin** : la session Supabase est vérifiée côté serveur, puis `rpc('is_admin')` décide. La liste des utilisateurs utilise `SUPABASE_SERVICE_ROLE_KEY` côté serveur uniquement. Un indicateur client n’est jamais accepté.
 
+### Cibles de déploiement
+- **Initiale (inchangée)** : build Next.js standard via `pnpm build`, exécution Node via `pnpm --filter @aldetic/web start` (Vercel ou hôte équivalent).
+- **Cloudflare Workers (ajoutée)** : `apps/web/open-next.config.ts` + `apps/web/wrangler.jsonc` (Worker `allwork-ai`), scripts suffixés `:cloudflare`. Le build Next.js initial reste la première étape du build OpenNext ; aucune route ni fonctionnalité n’est retirée. Détails et état réel dans `docs/CLOUDFLARE.md`.
+
 ### Jobs longs
 Route handler enfile dans BullMQ -> worker exécute (sandbox/media/indexation) -> statut en base + Realtime -> UI.
 

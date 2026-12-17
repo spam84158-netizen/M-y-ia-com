@@ -3,7 +3,7 @@
 ## État actuel
 
 - **Préparé** : code, configuration, CI GitHub Actions, healthcheck, manifeste PWA, documentation d’environnement.
-- **Non déployé depuis cet appareil** : le push GitHub échoue faute d’identifiants (`could not read Username for 'https://github.com'`), et `gh auth status` indique l’absence de connexion.
+- **Push GitHub effectué** : authentification configurée via `gh`, `main` poussé puis vérifié par `git ls-remote`. **Déploiement applicatif non effectué** depuis cet appareil : aucune cible d’hébergement ni clé de production fournie.
 - **Non opérationnel en production** : aucune clé IA, aucun projet Supabase, aucun processeur de paiement et aucun Redis/Sandbox n’ont été fournis.
 
 ## Procédure (environnement standard)
@@ -35,3 +35,9 @@
 - Identifiants Git pour le push et configuration CI de l’hébergeur.
 
 Aucune clé, aucun compte et aucune autorisation n’ont été créés automatiquement.
+
+## Double déploiement (ajout, sans remplacement)
+
+- **Configuration initiale conservée** : `pnpm build` / `pnpm --filter @aldetic/web start` (Next.js 15 sur Node/Vercel). Aucun fichier de cette configuration n’a été supprimé ni modifié pour Cloudflare.
+- **Configuration Cloudflare Workers ajoutée** : `@opennextjs/cloudflare` + Wrangler, Worker `allwork-ai`, scripts `build:cloudflare`, `preview:cloudflare`, `deploy:cloudflare`. Voir `docs/CLOUDFLARE.md`.
+- Le déploiement Cloudflare reste **BLOQUÉ** sans authentification Cloudflare (`CF_API_TOKEN` / `CLOUDFLARE_API_TOKEN` ou `wrangler login`). Le déploiement initial reste disponible indépendamment.

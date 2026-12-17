@@ -146,3 +146,31 @@
 
 ### Push
 - Nouvelle tentative réelle : `GIT_TERMINAL_PROMPT=0 git push origin main` → `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. Aucun commit n’a été poussé ni réécrit.
+
+## Double déploiement — Cloudflare Workers (2026-12-17)
+
+### Protection préalable
+- État Git vérifié avant modification : arbre propre, `HEAD = origin/main = e794239`, aucun stash ni divergence.
+- Branche de sécurité locale créée : `backup/avant-cloudflare-e794239` (aucun commit existant réécrit, aucun fichier supprimé).
+
+### Ajouté (sans remplacer la configuration initiale)
+- `apps/web/open-next.config.ts` : configuration OpenNext Cloudflare sans cache R2 (aucun bucket fourni).
+- `apps/web/wrangler.jsonc` : Worker `allwork-ai`, `.open-next/worker.js`, assets `.open-next/assets`, flags `nodejs_compat` et `global_fetch_strictly_public`, compatibilité Next 15.5.31 vérifiée (`@opennextjs/cloudflare@1.21.1`, peer `next >=15.5.31 <16`, `wrangler@^4.160.1`).
+- `apps/web/cloudflare/.dev.vars.example` : modèle local pour le preview, sans valeur réelle.
+- Scripts isolés `:cloudflare` dans `apps/web/package.json` (`build`, `preview`, `deploy`) et raccourcis équivalents à la racine. Dépendances ajoutées uniquement dans `apps/web` (`@opennextjs/cloudflare`, `wrangler`) ; lockfile mis à jour.
+- `.gitignore` : ajout de `.open-next/` et `.dev.vars`.
+- `docs/CLOUDFLARE.md`, `docs/ADMIN.md`, et mises à jour de `docs/DEPLOY.md`, `docs/ARCHITECTURE.md`.
+- Demande d’administration : `mael91420@gmail.com` et `spam84158@gmail.com` doivent être confirmés puis autorisés par `public.is_admin()` dans Supabase/Lovable. Aucune liste d’e-mails côté client ni allowlist applicative ajoutée. **BLOQUÉ** sans projet Supabase/accès base.
+
+### Vérifications exécutées (réelles)
+- `pnpm install --frozen-lockfile` : **ÉCHEC** sur le postinstall natif `workerd` (`Unsupported platform: android arm64 LE`). Relance réussie avec `pnpm install --frozen-lockfile --ignore-scripts`.
+- `pnpm -r --workspace-concurrency=1 run typecheck` : **RÉUSSI** (7 packages, y compris `open-next.config.ts`).
+- `pnpm -r --workspace-concurrency=1 run lint` : **RÉUSSI** (7 packages).
+- `pnpm -r --workspace-concurrency=1 run build` : **RÉUSSI** (configuration initiale intacte : 39 routes Next.js + worker).
+- Validation statique de `wrangler.jsonc` (JSON valide, `name=allwork-ai`, `main=.open-next/worker.js`, assets et flags attendus) et des scripts `:cloudflare` : **RÉUSSI**.
+- `git diff --check` : **RÉUSSI**.
+- `pnpm build:cloudflare` : **ÉCHEC plateforme** — `@ast-grep/napi@0.45.3` sans binaire `android-arm64`, aucun repli WASI publié.
+- `wrangler --version` / `wrangler whoami` : **ÉCHEC plateforme** — `workerd@1.20261210.1` (`Unsupported platform: android arm64 LE`).
+- Aucun `CF_API_TOKEN` / `CLOUDFLARE_API_TOKEN` ni profil Wrangler local : authentification Cloudflare absente.
+- `preview:cloudflare`, `deploy:cloudflare` et le déploiement sur `allwork-ai` : **NON EXÉCUTÉS / BLOQUÉS** (plateforme + authentification). Aucun résultat simulé.
+- `pnpm test`, Playwright et audit visuel navigateur : **NON EXÉCUTÉS ici** (contraintes déjà documentées).
