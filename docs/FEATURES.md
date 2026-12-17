@@ -35,10 +35,12 @@
 | Deploy | Automatiser | PLANIFIÉ | Horizon. |
 | Team | Collaborer | PLANIFIÉ | Lot 1/7. |
 | Project Manager | Collaborer | PLANIFIÉ | Horizon. |
-| API Center | Plateforme | PLANIFIÉ | Lot 7. |
-| Security | Plateforme | PLANIFIÉ | Lot 1. |
+| API Center | Plateforme | DÉVELOPPÉ | Statuts d’intégration serveur (présence uniquement) + endpoints réels. Jetons développeur BLOQUÉS. |
+| Security | Plateforme | DÉVELOPPÉ | Session Supabase réelle + déconnexion. MFA/appareils/audit BLOQUÉS sans config serveur. |
 | Analytics | Plateforme | PLANIFIÉ | Lot 7. |
-| Settings | Plateforme | DÉVELOPPÉ | Page statut réels + lien `/login`. Auth Supabase codée (`docs/AUTH.md`), BLOQUÉE sans variables. Facturation non branchée. |
+| Settings | Plateforme | DÉVELOPPÉ | Navigation entre statut, compte, facturation, sécurité et API Center. |
+| Account | Plateforme | DÉVELOPPÉ | Identité/e-mail/mot de passe via Supabase Auth ; réinitialisation par lien. BLOQUÉ sans projet Supabase. |
+| Billing | Plateforme | DÉVELOPPÉ | Plans publics USD + état des paiements. Solde/factures BLOQUÉS sans `credit_ledger` et processeur. |
 | Admin | Plateforme | PLANIFIÉ | Lot 7. |
 
 ## Blocages environnement
@@ -49,3 +51,23 @@
 - **Stripe/Mobile Money non configurés** : paiements BLOQUÉS.
 - **Navigateurs Playwright non installés sur Termux Android** : exécution e2e BLOQUÉE localement; tests e2e fournis pour CI Linux.
 - **Docker absent** : sandbox BLOQUÉ.
+
+## Matrice de vérité par fonctionnalité
+
+Les quatre états sont distincts : **Développée** (code présent), **Testée** (contrôles/tests exécutés), **Connectée** (service réel branché), **Opérationnelle en production** (acceptation validée en production).
+
+| Fonctionnalité | Développée | Testée | Connectée | Opérationnelle en production |
+|---|---|---|---|---|
+| Chat | Oui | Partiellement (typecheck/lint locaux, tests Vitest en CI) | Non sans clé IA | Non |
+| Code | Oui | Partiellement (typecheck/lint locaux) | Non sans clé IA | Non |
+| Builder | Oui | Partiellement (typecheck/lint locaux) | Non sans clé IA | Non |
+| Deep Research | Oui | Partiellement (typecheck/lint locaux) | Non sans clé recherche + IA | Non |
+| Agent Studio | Oui | Partiellement (typecheck/lint locaux) | Non sans clé IA | Non |
+| Model Center | Oui | Partiellement (typecheck/lint locaux) | Non sans clé IA | Non |
+| Compte / Sécurité | Oui | Partiellement (typecheck/lint locaux) | Non sans Supabase | Non |
+| Abonnement / crédits | Oui (plans + logique ledger pure) | Partiellement (tests unitaires fournis en CI) | Non sans paiement/ledger migré | Non |
+| API Center | Oui | Partiellement (typecheck/lint locaux, test des statuts) | Non (jetons non émis) | Non |
+| Paramètres / statuts | Oui | Partiellement (typecheck/lint locaux) | Oui (registre local) | Non (acceptation production requise) |
+
+`pnpm test`, `pnpm build` et Playwright n’ont pas été exécutés sur ce téléphone : leur résultat n’est donc pas revendiqué ici.
+

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, CreditCard, Shield, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, CreditCard, KeyRound, Shield, SlidersHorizontal, UserRound } from 'lucide-react';
 import { AppShell } from '@/components/layout/app-shell';
 
 const SECTIONS = [
@@ -10,16 +10,28 @@ const SECTIONS = [
     icon: SlidersHorizontal,
   },
   {
+    href: '/settings/account',
+    title: 'Compte',
+    description: 'Identité Supabase réelle, e-mail, mot de passe et déconnexion.',
+    icon: UserRound,
+  },
+  {
     href: '/settings/billing',
     title: 'Abonnement et crédits',
-    description: 'Plans, solde et historique. (Connexion/facturation requises, Lot 1/3.)',
+    description: 'Plans publiés en USD et état réel des processeurs de paiement. Aucun solde simulé.',
     icon: CreditCard,
   },
   {
     href: '/settings/security',
     title: 'Sécurité',
-    description: 'Sessions, appareils et contrôles de sécurité. (Lot 1.)',
+    description: 'Session active, déconnexion et contrôles dont le statut dépend du serveur.',
     icon: Shield,
+  },
+  {
+    href: '/api-center',
+    title: 'API Center',
+    description: 'Configuration des intégrations (présence des variables, jamais de secret) et endpoints réels.',
+    icon: KeyRound,
   },
 ];
 

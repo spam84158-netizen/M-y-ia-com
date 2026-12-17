@@ -78,3 +78,28 @@
 - Aucun fournisseur IA configuré : Chat/Code/Builder/Agents/Research sont **DÉVELOPPÉS et testés statiquement**, mais pas **BRANCHÉS** ni **OPÉRATIONNELS** en production.
 - Aucun fournisseur de recherche configuré : Deep Research ne produit pas de sources fictives.
 - Sandbox, exécution de code, déploiement, outils externes, Supabase/Stripe/Mobile Money : BLOQUÉS tant que les secrets/infra ne sont pas fournis par une action humaine autorisée.
+
+
+## Lots 3/7 — Compte, facturation, API Center, tests et préparation au déploiement (2026-12-17)
+
+### Ajouté
+- `packages/billing` : plans publics (Free/Starter/Pro/Ultra), périodes 1/3/12, devise de référence USD explicite, réduction `credit_ledger` pure (idempotence, validation Zod) et tests Vitest (`ledger.test.ts`, `plans.test.ts`). Aucun taux EUR/XOF inventé.
+- `GET /api/billing/config` + `/settings/billing` : plans réels, état Stripe/Mobile Money, solde `null` tant que `credit_ledger` n’est pas migré. Aucun bouton d’achat factice.
+- `GET|PATCH /api/account`, `/settings/account`, `/reset-password` : identité Supabase Auth réelle, mise à jour e-mail/mot de passe, lien de réinitialisation et déconnexion. État BLOQUÉ explicite sans Supabase.
+- `/settings/security` : session réelle via `/api/auth/session` ; MFA/appareils/audit marqués BLOQUÉS avec raison.
+- `GET /api/integrations` + `/api-center` : catalogue des intégrations; seuls des booléens de présence sont exposés (jamais de valeurs de secrets). Test Vitest dédié.
+- `app/manifest.ts` et `public/icon.svg` : manifeste PWA de base.
+- Tests e2e Playwright étendus (`apps/web/e2e/smoke.spec.ts`) : Code/Builder/Research/Agents, compte/sécurité/facturation/API Center, manifeste PWA ; test obsolète `/code` corrigé vers un module non construit (`/studio/image`). Exécution en CI uniquement.
+- Documentation nouvelle : `docs/API.md`, `docs/INTEGRATIONS.md`, `docs/DEPLOY.md`, `docs/SECURITY.md`. Matrices de vérité mises à jour dans `docs/FEATURES.md`.
+- Registre `features.ts` : `account`, `billing`, `security`, `api-center` ajoutés/passés en DÉVELOPPÉ ; navigation et page Réglages mises à jour.
+
+### Vérifications exécutées (réelles)
+- `pnpm -r --workspace-concurrency=1 run typecheck` : **RÉUSSI** après corrections (`IntegrationStatus` via `Omit`, signature d’environnement typée, `purpose` du manifeste scindé en deux entrées).
+- `pnpm -r --workspace-concurrency=1 run lint` : **RÉUSSI**.
+- `pnpm test` : **NON EXÉCUTÉ localement** (contrainte utilisateur/Termux). Tests Vitest ajoutés pour ledger, plans, intégrations, router et modération ; exécution prévue en CI.
+- `pnpm build`, Playwright, captures `docs/screens/` : **NON EXÉCUTÉS localement**. CI GitHub Actions et environnement standard requis.
+
+### Blocages honnêtes
+- Push GitHub toujours BLOQUÉ sur cet appareil (`could not read Username for 'https://github.com'`, `gh auth status` non connecté). Aucun commit n’a été poussé ni réécrit.
+- Supabase, clés IA/recherche, Stripe/Mobile Money, Redis, sandbox et Sentry absents : les modules sont DÉVELOPPÉS, pas CONNECTÉS ni OPÉRATIONNELS.
+- Jetons développeur, workflows, analytics, admin complet et durcissement final restent PLANIFIÉS/BLOQUÉS avec raison.

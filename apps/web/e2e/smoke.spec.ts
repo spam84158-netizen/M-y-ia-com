@@ -19,8 +19,8 @@ test('status page lists features', async ({ page }) => {
 });
 
 test('unbuilt module route shows honest status page', async ({ page }) => {
-  await page.goto('/code');
-  await expect(page.getByRole('heading', { name: 'Code' })).toBeVisible();
+  await page.goto('/studio/image');
+  await expect(page.getByRole('heading', { name: 'Image' })).toBeVisible();
   await expect(page.getByText('État réel du module')).toBeVisible();
 });
 
@@ -41,4 +41,48 @@ test('login page is honest when Supabase is unconfigured', async ({ page }) => {
   await page.goto('/login');
   await expect(page.getByRole('heading', { name: 'Connexion' })).toBeVisible();
   await expect(page.getByText('Supabase non configuré (BLOQUÉ)')).toBeVisible();
+});
+
+test('AI code workspace exposes the blocked sandbox state', async ({ page }) => {
+  await page.goto('/code');
+  await expect(page.getByRole('heading', { name: 'AI Code' })).toBeVisible();
+  await expect(page.getByText(/Exécution\/sandbox\/tests automatiques/)).toBeVisible();
+});
+
+test('builder workspace exposes local export and blocked deploy', async ({ page }) => {
+  await page.goto('/builder');
+  await expect(page.getByRole('heading', { name: 'AI Builder' })).toBeVisible();
+  await expect(page.getByText(/BLOQUÉ/).first()).toBeVisible();
+});
+
+test('deep research page exposes sources panel', async ({ page }) => {
+  await page.goto('/research');
+  await expect(page.getByRole('heading', { name: 'Deep Research' })).toBeVisible();
+  await expect(page.getByText(/Sources \(0\)/)).toBeVisible();
+});
+
+test('agent studio page exposes real gateway limits', async ({ page }) => {
+  await page.goto('/agents');
+  await expect(page.getByRole('heading', { name: 'Agent Studio' })).toBeVisible();
+  await expect(page.getByText(/Capacités réelles/)).toBeVisible();
+});
+
+test('account, security, billing and API center pages render', async ({ page }) => {
+  for (const [path, heading] of [
+    ['/settings/account', 'Compte'],
+    ['/settings/security', 'Sécurité'],
+    ['/settings/billing', 'Abonnement et crédits'],
+    ['/api-center', 'API Center'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: heading }).first()).toBeVisible();
+  }
+});
+
+test('PWA manifest is served', async ({ request }) => {
+  const response = await request.get('/manifest.webmanifest');
+  expect(response.ok()).toBeTruthy();
+  const manifest = (await response.json()) as { name: string; display: string };
+  expect(manifest.name).toBe('ALDETIC IA');
+  expect(manifest.display).toBe('standalone');
 });

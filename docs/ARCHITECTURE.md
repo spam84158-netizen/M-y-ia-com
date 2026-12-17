@@ -1,6 +1,6 @@
 # ARCHITECTURE — ALDETIC IA
 
-> Version : Lot 2 (gateway IA + auth préparée) · Date : 2026-12-17
+> Version : Lots 4/5 + surfaces plateforme (code, builder, recherche, agents, compte, facturation, API Center) · Date : 2026-12-17
 
 ## 1. Objectif
 
@@ -58,7 +58,12 @@ Client -> `POST /api/chat` (auth + quota + modération entrée + hold crédits) 
 Client -> `/login` -> `POST /api/auth/sign-in` (ou `/api/auth/oauth/[provider]`) -> Supabase Auth (cookies via `@supabase/ssr`) -> middleware rafraîchit la session. `GET /api/auth/config` expose uniquement le statut, jamais de secret. Voir `docs/AUTH.md`.
 
 ### Crédits (append-only)
-`credit_ledger` : `grant|purchase|hold|capture|release|refund`. Solde = somme. Hold avant action coûteuse, capture après succès, release sur échec.
+`credit_ledger` : `grant|purchase|hold|capture|release|refund`. Solde = somme. Hold avant action coûteuse, capture après succès, release sur échec. La réduction pure est implémentée dans `packages/billing/src/ledger.ts` (idempotence par identifiant, validation Zod) et testée en amont de la migration Supabase. Tant que la table n’existe pas, `/api/billing/config` renvoie `balance: null`.
+
+### Surfaces plateforme
+- `/api/integrations` expose uniquement la présence des variables serveur (jamais leur valeur) ; `/api/account` expose l’identité Supabase réelle et applique les changements via Auth.
+- `/api/billing/config` expose plans et état des processeurs ; aucun checkout n’est affiché sans configuration réelle.
+- `app/manifest.ts` + `public/icon.svg` fournissent le manifeste PWA de base. Les tests navigateur et l’installabilité restent à valider en CI.
 
 ### Jobs longs
 Route handler enfile dans BullMQ -> worker exécute (sandbox/media/indexation) -> statut en base + Realtime -> UI.

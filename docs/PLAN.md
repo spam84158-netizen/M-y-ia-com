@@ -41,8 +41,9 @@
 
 ## Lot 3 — Monétisation et modes
 
-- [ ] Stripe + Mobile Money, plans, quotas, mode Standard/Libre, modération hard-block.
-- [ ] BLOQUÉ sans clés Stripe/Mobile Money.
+- [x] Plans publics (Free/Starter/Pro/Ultra), périodes 1/3/12, logique ledger pure et tests unitaires (`packages/billing`).
+- [x] Modération hard-block entrée/sortie (lot IA) ; mode Libre toujours refusé côté serveur.
+- [ ] Stripe + Mobile Money, quotas, ouverture contrôlée du mode Libre → BLOQUÉ sans clés/compte/vérifications.
 
 ## Lot 4 — Développement
 
@@ -62,7 +63,10 @@
 
 ## Lot 7 — Plateforme et production
 
-- [ ] API Center, workflows, analytics, admin, durcissement, docs finales.
+- [x] API Center (`/api-center`, `/api/integrations`) : statuts de configuration et endpoints réels, sans secret.
+- [x] Comptes (`/api/account`, `/settings/account`, `/reset-password`), sécurité de session (`/settings/security`) et facturation honnête (`/settings/billing`).
+- [x] Documentation de déploiement/API/intégrations/sécurité + manifeste PWA de base.
+- [ ] Workflows, analytics, admin complet, durcissement final, captures e2e → BLOQUÉ/à faire.
 
 ## Stratégie de vérité
 

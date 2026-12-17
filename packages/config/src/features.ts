@@ -66,10 +66,12 @@ export const FEATURES: FeatureDefinition[] = [
   { id: 'project-manager', name: 'Project Manager', group: 'Collaborer', status: 'PLANIFIÉ', description: 'Gestion de projets et tâches.', href: '/projects' },
 
   // Plateforme
-  { id: 'api-center', name: 'API Center', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Clés API, usage, webhooks et documentation.', href: '/api-center' },
-  { id: 'security', name: 'Security', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Sessions, appareils, audit et contrôles de sécurité.', href: '/settings/security' },
+  { id: 'api-center', name: 'API Center', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Catalogue d’intégrations (présence des variables serveur, jamais de secret) et endpoints réels. Émission de jetons BLOQUÉE sans stockage haché.', href: '/api-center' },
+  { id: 'security', name: 'Security', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'État de session Supabase réel et déconnexion. MFA, appareils et audit BLOQUÉS sans configuration serveur.', href: '/settings/security' },
   { id: 'analytics', name: 'Analytics', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Métriques réelles d’usage, latence, coûts et erreurs.', href: '/analytics' },
-  { id: 'settings', name: 'Settings', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Préférences, statut des fonctionnalités et lien de connexion Supabase Auth (/login). Le compte détaillé reste à brancher.', href: '/settings' },
+  { id: 'settings', name: 'Settings', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Préférences, statut des fonctionnalités, compte, facturation, sécurité et API Center.', href: '/settings' },
+  { id: 'account', name: 'Compte', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Identité Supabase Auth réelle : e-mail, mot de passe, réinitialisation et déconnexion. BLOQUÉ sans projet Supabase configuré.', href: '/settings/account' },
+  { id: 'billing', name: 'Abonnement & crédits', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Plans publics USD, périodes 1/3/12 et état réel des paiements. Solde/factures BLOQUÉS sans credit_ledger et processeur configurés.', href: '/settings/billing' },
   { id: 'admin', name: 'Admin', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Administration plateforme (utilisateurs, plans, modèles, modération).', href: '/admin' },
 ];
 
