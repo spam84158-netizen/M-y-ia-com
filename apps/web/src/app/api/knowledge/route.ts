@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
+import { usageStore } from '@/lib/analytics/store';
 import { knowledgeStore } from '@/lib/knowledge/store';
 
 export const dynamic = 'force-dynamic';
@@ -15,6 +16,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const started = Date.now();
   let payload: unknown;
   try {
     payload = await request.json();
@@ -23,15 +25,16 @@ export async function POST(request: NextRequest) {
   }
   const parsed = importSchema.safeParse(payload);
   if (!parsed.success) {
+    usageStore.record({ type: 'knowledge.import', source: 'web', ok: false, durationMs: Date.now() - started, detail: 'Document invalide' });
     return NextResponse.json({ error: 'Document invalide (nom, type MIME et contenu requis).' }, { status: 400 });
   }
   try {
     const document = knowledgeStore.import(parsed.data);
+    usageStore.record({ type: 'knowledge.import', source: 'web', ok: true, durationMs: Date.now() - started, detail: document.name.slice(0, 200) });
     return NextResponse.json({ document, snapshot: knowledgeStore.snapshot() }, { status: 201 });
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Import impossible.' },
-      { status: 400 },
-    );
+    const reason = error instanceof Error ? error.message : 'Import impossible.';
+    usageStore.record({ type: 'knowledge.import', source: 'web', ok: false, durationMs: Date.now() - started, detail: reason.slice(0, 200) });
+    return NextResponse.json({ error: reason }, { status: 400 });
   }
 }

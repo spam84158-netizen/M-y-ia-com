@@ -12,16 +12,16 @@ export interface AdminAccessResult {
 }
 
 /**
- * L'accès admin est décidé uniquement par public.is_admin() en base.
- * Un champ profil ou une valeur client n'est jamais accepté.
+ * L'accès admin est décidé uniquement par public.is_admin() en base,
+ * appelé avec la session Supabase de l'utilisateur. Un champ profil,
+ * un booléen client ou une clé service role ne sont jamais une preuve.
  */
 export function evaluateAdminAccess({ env, isAdmin }: AdminAccessInput): AdminAccessResult {
   const url = env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const anon = env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  const service = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
-  if (!url || !anon || !service) {
-    return { allowed: false, reason: 'Supabase non configuré (URL, anon key et service role requis).' };
+  if (!url || !anon) {
+    return { allowed: false, reason: 'Supabase non configuré (URL et clé anon requises).' };
   }
   if (isAdmin !== true) {
     return { allowed: false, reason: 'public.is_admin() n’a pas autorisé cet utilisateur.' };

@@ -68,11 +68,11 @@ export const FEATURES: FeatureDefinition[] = [
   // Plateforme
   { id: 'api-center', name: 'API Center', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Catalogue d’intégrations (présence des variables serveur, jamais de secret) et endpoints réels. Émission de jetons BLOQUÉE sans stockage haché.', href: '/api-center' },
   { id: 'security', name: 'Security', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'État de session Supabase réel et déconnexion. MFA, appareils et audit BLOQUÉS sans configuration serveur.', href: '/settings/security' },
-  { id: 'analytics', name: 'Analytics', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Métriques réelles d’usage, latence, coûts et erreurs.', href: '/analytics' },
+  { id: 'analytics', name: 'Analytics', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Métriques réelles calculées sur les événements enregistrés par le processus serveur. Persistance, coûts et agrégation multi-instances BLOQUÉS.', href: '/analytics' },
   { id: 'settings', name: 'Settings', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Préférences, statut des fonctionnalités, compte, facturation, sécurité et API Center.', href: '/settings' },
   { id: 'account', name: 'Compte', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Identité Supabase Auth réelle : e-mail, mot de passe, réinitialisation et déconnexion. BLOQUÉ sans projet Supabase configuré.', href: '/settings/account' },
   { id: 'billing', name: 'Abonnement & crédits', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Plans publics USD, périodes 1/3/12 et état réel des paiements. Solde/factures BLOQUÉS sans credit_ledger et processeur configurés.', href: '/settings/billing' },
-  { id: 'admin', name: 'Admin', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Administration plateforme (utilisateurs, plans, modèles, modération).', href: '/admin' },
+  { id: 'admin', name: 'Admin', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Accès vérifié par public.is_admin() côté serveur, liste réelle des utilisateurs via service role et statut des modèles. Rôles, modération et audit BLOQUÉS sans tables/RPC.', href: '/admin' },
 ];
 
 export function getFeature(id: string): FeatureDefinition | undefined {

@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { createAdapter, moderateInput, routeModel } from '@aldetic/ai';
+import { usageStore } from '@/lib/analytics/store';
 import { renderTemplate, workflowSchema } from '@/lib/workflow/schema';
 
 export const runtime = 'nodejs';
@@ -11,8 +12,10 @@ function sse(data: unknown) { return `data: ${JSON.stringify(data)}\n\n`; }
 
 /** Exécute uniquement les étapes template et IA via le gateway IA existant. */
 export async function POST(req: NextRequest) {
+  const started = Date.now();
   const parsed = requestSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
+    usageStore.record({ type: 'workflow.run', source: 'web', ok: false, durationMs: Date.now() - started, detail: 'Workflow invalide' });
     return new Response(sse({ type: 'error', error: 'Workflow invalide.' }), {
       status: 400,
       headers: { 'Content-Type': 'text/event-stream; charset=utf-8' },
@@ -20,10 +23,21 @@ export async function POST(req: NextRequest) {
   }
 
   const encoder = new TextEncoder();
+  let recorded = false;
+  const record = (ok: boolean, detail: string) => {
+    if (recorded) return;
+    recorded = true;
+    usageStore.record({ type: 'workflow.run', source: 'web', ok, durationMs: Date.now() - started, detail: detail.slice(0, 200) });
+  };
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       let state = '';
-      const send = (data: unknown) => controller.enqueue(encoder.encode(sse(data)));
+      const send = (data: unknown) => {
+        const event = data as { type?: string; error?: string };
+        if (event.type === 'error') record(false, event.error ?? 'Erreur du workflow');
+        if (event.type === 'done') record(true, 'Workflow terminé');
+        controller.enqueue(encoder.encode(sse(data)));
+      };
       try {
         for (const step of parsed.data.workflow.steps) {
           if (moderateInput(step.label, 'standard').allowed === false) {
