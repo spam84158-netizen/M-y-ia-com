@@ -130,7 +130,7 @@
 ### Blocages honnêtes
 - Aucune clé média/IA/recherche, aucun projet Supabase/service role, aucun Stripe/Mobile Money, aucun Redis, aucun sandbox : fonctionnalités concernées DÉVELOPPÉES mais non CONNECTÉES/OPÉRATIONNELLES.
 - Knowledge/Analytics restent volatils (processus serveur) : persistance BLOQUÉE sans base.
-- Push GitHub : tentative réelle demandée après vérification. Distant `origin` = `https://github.com/spam84158-netizen/M-y-ia-com.git`, branche `main`, 10 commits locaux non poussés. `gh auth status` → « You are not logged into any GitHub hosts » ; aucun token d’environnement (`GH_TOKEN`, `GITHUB_TOKEN`, `GIT_TOKEN`, `GITHUB_PAT`) détecté. Aucun push réussi tant que l’authentification n’est pas fournie. Aucun commit réécrit, aucun `--force`.
+- Push GitHub : première tentative sans identifiants → `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. Authentification ensuite configurée hors dépôt via `gh auth login --with-token` (compte `spam84158-netizen`, scopes `repo`/`workflow`) et `gh auth setup-git` (helper `gh auth git-credential`, aucun secret dans `.git/config`). Push normal réel : `git push origin main` → `26b5ea0..6b0f1e5  main -> main`. Vérifié par `git ls-remote origin refs/heads/main` = `6b0f1e5eedad60821b01b587fc6d18ee97783910`, identique au commit local ; aucun commit non poussé, aucun `--force`, historique préservé.
 
 ## Finalisation Model Center (2026-12-17)
 
