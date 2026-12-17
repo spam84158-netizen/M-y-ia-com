@@ -37,6 +37,11 @@ export const workflowSchema = z.object({
 export type WorkflowStep = z.infer<typeof workflowStepSchema>;
 export type Workflow = z.infer<typeof workflowSchema>;
 
+/** Remplace uniquement le jeton explicite {{input}} par l'état courant. */
+export function renderTemplate(template: string, input: string): string {
+  return template.replace(/\{\{input\}\}/g, input);
+}
+
 export function createWorkflow(name: string): Workflow {
   return {
     id: crypto.randomUUID(),

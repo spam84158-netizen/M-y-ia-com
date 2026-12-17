@@ -57,7 +57,7 @@ export const FEATURES: FeatureDefinition[] = [
   { id: 'browser', name: 'Browser', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Navigation web automatisée avec garde-fous SSRF.', href: '/browser' },
 
   // Automatiser
-  { id: 'workflow', name: 'Workflow', group: 'Automatiser', status: 'PLANIFIÉ', description: 'Éditeur de workflows à nœuds.', href: '/workflows' },
+  { id: 'workflow', name: 'Workflow', group: 'Automatiser', status: 'DÉVELOPPÉ', description: 'Exécution séquentielle réelle d’étapes entrée/template/IA/sortie via SSE. Étapes IA BLOQUÉES sans fournisseur configuré ; déclencheurs et persistance BLOQUÉS.', href: '/workflows' },
   { id: 'automation', name: 'Automation', group: 'Automatiser', status: 'PLANIFIÉ', description: 'Déclencheurs planifiés et webhooks.', href: '/automation' },
   { id: 'deploy', name: 'Deploy', group: 'Automatiser', status: 'PLANIFIÉ', description: 'Déploiements connectés, statuts et logs réels.', href: '/deploy' },
 
