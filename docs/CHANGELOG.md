@@ -24,10 +24,32 @@
 - Playwright/e2e : **NON EXÉCUTÉ** (hors périmètre demandé sur ce téléphone; navigateurs/CI Linux).
 
 ### Blocages / limites connues
-- **Environnement Termux (Android) saturé** : disque `/data` plein (100%, ~9.1M libres). `pnpm install` échoue (`ERR_PNPM_ENOSPC`), donc typecheck/lint ne peuvent pas être exécutés localement. Action requise : libérer de l'espace ou exécuter install+typecheck+lint+build en CI (workflow fourni).
-- Supabase non configuré : auth/DB/RLS/storage non branchés (Lot 1) — BLOQUÉ.
-- Aucun fournisseur IA configuré : gateway/chat non opérationnels (Lot 2) — BLOQUÉ.
-- Redis absent : jobs worker inertes — BLOQUÉ.
-- Stripe/Mobile Money absents : facturation non branchée (Lot 3) — BLOQUÉ.
-- Playwright navigateurs non installés sur Termux Android : e2e non exécutés localement (fournis pour CI).
-- `next/font/google` requiert réseau au build pour télécharger Geist/Instrument Serif ; en environnement hors-ligne le build peut échouer au chargement des polices (à valider en CI).
+- **Espace disque Termux** : `/data` était saturé (ENOSPC). `pnpm install` a réussi après suppression du `node_modules` partiel, puis `node_modules` a été supprimé à nouveau après vérifications pour préserver l'espace (les fichiers `pnpm-lock.yaml` et le code restent). Réinstaller avant de relancer les commandes locales.
+- **Aucune clé fournisseur IA disponible dans l'environnement** : les adapters/routage/API chat sont réels et prêts, mais tous les providers restent BLOQUÉS tant qu'une clé n'est pas fournie côté serveur (`OPENAI_API_KEY`, `GOOGLE_API_KEY`, `GROQ_API_KEY`, etc.). Aucune clé n'a été obtenue/créée automatiquement.
+- **Supabase non configuré** : auth/DB/RLS/storage non branchés (Lot 1). Routes Supabase Auth + page `/login` codées ; activation BLOQUÉE sans `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` et configuration OAuth Google/GitHub dans Supabase (action humaine autorisée).
+- **Redis absent** : jobs worker inertes — BLOQUÉ.
+- **Stripe/Mobile Money absents** : facturation non branchée (Lot 3) — BLOQUÉ.
+- **Playwright/build complets non exécutés localement** sur instruction utilisateur/contraintes Termux ; CI GitHub Actions configurée.
+- `next/font/google` requiert réseau au build pour télécharger Geist/Instrument Serif ; à valider en CI.
+
+
+## Lot 2 — Gateway IA + Auth Supabase préparée (2026-12-17)
+
+### Ajouté
+- `packages/ai` : types Zod/TS, registre de modèles, env providers, router (sélection par disponibilité/mode/qualité), adapters réels OpenAI-compatible + Anthropic.
+- API web : `POST /api/chat` (SSE streaming, validation Zod, garde mode Libre BLOQUÉ), `GET /api/models` (statut réel env), `GET /api/health`.
+- Pages : `/chat` (UI de chat streaming réelle, sans réponse simulée), `/models` (Model Center honnête).
+- Auth Supabase (code réel, activation env-dépendante) : middleware session, clients SSR/browser, routes `/api/auth/config|sign-in|sign-up|sign-out|oauth/[provider]`, callback `/auth/callback`, page `/login`.
+- Docs : `docs/PROVIDERS.md`, `docs/AUTH.md` ; mises à jour `docs/ARCHITECTURE.md`, `docs/PLAN.md`, `docs/FEATURES.md`.
+- Tests : `packages/ai/src/router.test.ts` (routage/absence de clés/mode Libre). Smoke Playwright mis à jour pour `/chat`, `/models`, `/login`.
+
+### Vérifications exécutées (réelles)
+- `pnpm install` (concurrence 1) : **RÉUSSI** (lockfile à jour). Avertissement non bloquant: `msgpackr-extract` build natif échoue sur Android/Termux.
+- `pnpm -r --workspace-concurrency=1 run typecheck` : **RÉUSSI**.
+- `pnpm -r --workspace-concurrency=1 run lint` : **RÉUSSI**.
+- `pnpm test` / `pnpm build` / Playwright : **NON EXÉCUTÉS localement** (contrainte utilisateur/Termux). À exécuter en CI GitHub Actions.
+
+### Blocages honnêtes
+- **Aucune clé API fournisseur obtenue/créée** (action humaine autorisée requise). Le chat est fonctionnel uniquement après configuration d'une clé serveur.
+- **Supabase non configuré** (URL/anon key/OAuth providers) : flux auth codés mais BLOQUÉS au runtime sans config.
+- **Push GitHub BLOQUÉ sur ce device** : `git push` échoue (`could not read Username for 'https://github.com'`) et `gh auth status` indique non connecté. Les commits locaux sont préservés.
