@@ -69,6 +69,15 @@
 - [x] Documentation de déploiement/API/intégrations/sécurité + manifeste PWA de base.
 - [ ] Workflows, analytics, admin complet, durcissement final, captures e2e → BLOQUÉ/à faire.
 
+## Lot 8 — Multimédia, Knowledge et automatisation
+
+- [x] Fondations pures : catalogue des capacités médias, adaptateurs serveur env-gatés, garde-fous Zod, registre analytics volatile honnête, garde admin `public.is_admin()`, utilitaires Knowledge et schéma Workflow (`apps/web/src/lib`).
+- [ ] Studios image/audio/voix/vidéo/musique/documents/transcription → en cours.
+- [ ] Knowledge Base + RAG local → en cours.
+- [ ] Workflow Studio → en cours.
+- [ ] Analytics + Admin Center → en cours.
+- [ ] Audit visuel complet : inspecté statiquement sur Termux (`docs/VISUAL_AUDIT.md`) ; validation navigateur BLOQUÉE (Playwright `Unsupported platform: android`). Correctifs ciblés et captures en CI.
+
 ## Stratégie de vérité
 
 - Toute fonctionnalité non câblée à un service réel reste `PLANIFIÉ` ou `BLOQUÉ` (avec raison). Aucune fausse donnée.

@@ -1,6 +1,9 @@
 export type IntegrationGroup =
   | 'IA'
   | 'Recherche'
+  | 'Médias'
+  | 'Knowledge'
+  | 'Workflow'
   | 'Authentification'
   | 'Paiements'
   | 'Infrastructure'
@@ -58,6 +61,54 @@ export const INTEGRATIONS: readonly IntegrationDefinition[] = [
     purpose: 'Sources vérifiées pour Deep Research (un seul fournisseur actif à la fois).',
     envVars: ['TAVILY_API_KEY', 'BRAVE_SEARCH_API_KEY', 'SERPER_API_KEY'],
     docs: 'docs/PROVIDERS.md',
+  },
+  {
+    id: 'media-image',
+    name: 'Génération d’images',
+    group: 'Médias',
+    purpose: 'Adaptateurs OpenAI Images et Hugging Face Inference (offre gratuite selon quota du fournisseur).',
+    envVars: ['OPENAI_API_KEY', 'HF_API_TOKEN', 'HF_IMAGE_MODEL'],
+    docs: 'docs/INTEGRATIONS.md',
+  },
+  {
+    id: 'media-video',
+    name: 'Génération vidéo',
+    group: 'Médias',
+    purpose: 'Adaptateurs Hugging Face Inference et Replicate préparés ; aucune génération sans clé.',
+    envVars: ['HF_API_TOKEN', 'HF_VIDEO_MODEL', 'REPLICATE_API_TOKEN', 'REPLICATE_VIDEO_MODEL'],
+    docs: 'docs/INTEGRATIONS.md',
+  },
+  {
+    id: 'media-music',
+    name: 'Génération musicale',
+    group: 'Médias',
+    purpose: 'Adaptateurs Hugging Face Inference et Replicate préparés ; aucune piste simulée.',
+    envVars: ['HF_API_TOKEN', 'HF_MUSIC_MODEL', 'REPLICATE_API_TOKEN', 'REPLICATE_MUSIC_MODEL'],
+    docs: 'docs/INTEGRATIONS.md',
+  },
+  {
+    id: 'media-transcription',
+    name: 'Transcription serveur',
+    group: 'Médias',
+    purpose: 'Repli Hugging Face Whisper quand SpeechRecognition n’est pas disponible dans le navigateur.',
+    envVars: ['HF_API_TOKEN', 'HF_TRANSCRIPTION_MODEL'],
+    docs: 'docs/INTEGRATIONS.md',
+  },
+  {
+    id: 'knowledge-embeddings',
+    name: 'Embeddings Knowledge',
+    group: 'Knowledge',
+    purpose: 'Embeddings OpenAI pour la recherche vectorielle ; repli lexical local sans clé.',
+    envVars: ['OPENAI_API_KEY', 'OPENAI_EMBEDDING_MODEL'],
+    docs: 'docs/INTEGRATIONS.md',
+  },
+  {
+    id: 'workflow-tools',
+    name: 'Outils Workflow',
+    group: 'Workflow',
+    purpose: 'Les étapes IA passent par le gateway IA env-gaté existant ; aucun outil externe simulé.',
+    envVars: ['OPENAI_API_KEY', 'LOVABLE_API_KEY', 'AI_API_KEY'],
+    docs: 'docs/INTEGRATIONS.md',
   },
   {
     id: 'supabase',
