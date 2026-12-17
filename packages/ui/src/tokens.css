@@ -1,0 +1,154 @@
+/*
+ * ALDETIC IA — Design tokens (Livre 4.2)
+ * Source de vérité unique. Aucune valeur hors tokens dans les composants.
+ */
+
+:root,
+:root[data-theme='dark'] {
+  /* Surfaces */
+  --bg-0: #0a0a0b;
+  --bg-1: #111113;
+  --bg-2: #17171a;
+  --bg-3: #1e1e22;
+
+  /* Lines */
+  --line: #26262b;
+  --line-strong: #34343b;
+
+  /* Text */
+  --text-0: #f4f4f5;
+  --text-1: #a1a1aa;
+  --text-2: #80808a;
+
+  /* Accent */
+  --accent: #d4af6a;
+  --accent-soft: rgba(212, 175, 106, 0.12);
+  --silver: #c9cdd3;
+
+  /* Semantic */
+  --success: #3fb68b;
+  --warning: #e0a23b;
+  --danger: #e5584f;
+  --info: #5b9df0;
+
+  /* Typography */
+  --font-sans: 'Geist Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Radii */
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-modal: 16px;
+  --radius-round: 999px;
+
+  /* Shadows (floating only) */
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --sidebar-rail: 56px;
+  --topbar-height: 48px;
+  --chat-width: 760px;
+  --content-max: 1200px;
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px var(--bg-0), 0 0 0 4px var(--accent);
+}
+
+:root[data-theme='light'] {
+  --bg-0: #fafaf8;
+  --bg-1: #ffffff;
+  --bg-2: #f4f4f1;
+  --bg-3: #ecece7;
+  --line: #e7e5e0;
+  --line-strong: #d4d2cb;
+  --text-0: #141415;
+  --text-1: #52525b;
+  --text-2: #6b6b75;
+  --accent: #8f6b2a;
+  --accent-soft: rgba(143, 107, 42, 0.1);
+  --silver: #6b6b75;
+  --shadow-float: 0 8px 32px rgba(20, 20, 21, 0.12);
+  --focus-ring: 0 0 0 2px var(--bg-0), 0 0 0 4px var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* Base reset aligned to tokens */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-0);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Utility classes used by UI components */
+.a-surface {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+}
+
+.a-surface-2 {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+.a-muted {
+  color: var(--text-1);
+}
+
+.a-subtle {
+  color: var(--text-2);
+}

@@ -1,0 +1,78 @@
+# ARCHITECTURE — ALDETIC IA
+
+> Version : Lot 0 (fondations) · Date : 2026-12-17
+
+## 1. Objectif
+
+ALDETIC IA est une plateforme unifiée (chat multi-IA, code/builder, médias, projets) avec mémoire, crédits et permissions partagés. Ce document fige les décisions d'architecture pour l'implémentation par lots (voir `docs/LIVRE.md`).
+
+## 2. Décisions structurantes
+
+- **Monorepo** `pnpm` + `Turborepo`. Packages partagés sous `packages/`, apps sous `apps/`.
+- **Frontend** : Next.js 15 (App Router), React 19, TypeScript strict, Tailwind CSS v4. Design system maison (`packages/ui`) basé sur tokens CSS ; composants Radix/shadcn réhabillés (pas de valeurs par défaut).
+- **Backend** : Route Handlers Next.js (`apps/web/src/app/api`). Tâches longues déportées au worker (`apps/worker`) via BullMQ/Redis.
+- **Données** : Supabase (Postgres, Auth, RLS, Storage, Realtime) + pgvector. Migrations SQL versionnées dans `packages/db/migrations`. Client navigateur = anon key + RLS ; client serveur = service role uniquement côté serveur.
+- **IA** : Vercel AI SDK pour le streaming, couche `packages/ai` (adapters provider, registry, router, modération, fallback). SSE pour le chat.
+- **Paiements** : Stripe (cartes) + agrégateur Mobile Money configurable (CinetPay/Paystack/Flutterwave). Webhooks signés/idempotents.
+- **Sandbox** : exécution code utilisateur dans conteneur éphémère isolé (fournisseur tiers d'abord), jamais sur le serveur web.
+- **Observabilité** : Sentry + pino + table `usage_events`.
+
+## 3. Structure
+
+```
+aldetic/
+├─ apps/
+│  ├─ web/                 # Next.js 15 : UI + API routes
+│  │  ├─ src/app/          # App Router (routes, layouts)
+│  │  ├─ src/components/    # composants app (shell, chat, etc.)
+│  │  ├─ src/lib/          # clients (supabase, ai), utils serveur
+│  │  └─ src/stores/       # Zustand stores
+│  └─ worker/              # BullMQ worker (médias, indexation, builds, sandbox)
+├─ packages/
+│  ├─ ui/                  # tokens.css + composants React + showcase
+│  ├─ ai/                  # ProviderAdapter, registry, router, modération
+│  ├─ db/                  # migrations SQL, types générés, helpers RLS
+│  ├─ billing/             # credit ledger, plans, webhooks paiement
+│  └─ config/              # tsconfig, eslint, features.ts, tailwind preset
+├─ docs/                   # LIVRE, ARCHITECTURE, PLAN, CHANGELOG, FEATURES, screens/
+├─ .github/workflows/      # CI
+├─ AGENTS.md
+├─ turbo.json
+├─ pnpm-workspace.yaml
+└─ .env.example
+```
+
+## 4. Frontière de confiance
+
+- Secrets uniquement serveur (variables sans préfixe `NEXT_PUBLIC_`). Le navigateur ne reçoit que `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- Toute donnée utilisateur protégée par RLS Supabase. Les checks d'autorisation sont refaits côté serveur (route handlers) ; le client n'est pas une autorité.
+- Clés fournisseurs IA et paiement chiffrées au repos (AES-256-GCM, `MASTER_ENCRYPTION_KEY`) quand stockées en base (BYOK/admin).
+- Modération hard-block (Partie 6.4) exécutée côté serveur en entrée et en sortie, dans les deux modes.
+
+## 5. Flux principaux
+
+### Chat (SSE)
+Client -> `POST /api/chat` (auth + quota + modération entrée + hold crédits) -> router choisit modèle -> adapter stream -> chunks SSE -> modération sortie -> capture crédits + `usage_events` -> persistance message.
+
+### Crédits (append-only)
+`credit_ledger` : `grant|purchase|hold|capture|release|refund`. Solde = somme. Hold avant action coûteuse, capture après succès, release sur échec.
+
+### Jobs longs
+Route handler enfile dans BullMQ -> worker exécute (sandbox/media/indexation) -> statut en base + Realtime -> UI.
+
+## 6. Design system
+
+- Source de vérité : `packages/ui/src/tokens.css` (variables CSS), mappées dans Tailwind v4 via `@theme`.
+- Composants dans `packages/ui/src/components/*` ; aucune couleur/espacement/rayon en dur.
+- Thème sombre par défaut (`data-theme="dark"`), clair en option, `prefers-color-scheme` respecté.
+- Polices : Geist Sans, Geist Mono, Instrument Serif via `next/font` (auto-hébergées).
+
+## 7. Environnements & contraintes
+
+- Dev actuel : Termux Android (pas de Docker/Redis/Playwright browsers natifs). Les intégrations sont codées et marquées BLOQUÉ quand l'infra/clé manque.
+- Déploiement cible : Vercel (web) + worker sur hôte Node avec Redis (Upstash/Redis managé) + Supabase managé. Déploiement par `git push`.
+- CI : GitHub Actions (typecheck, lint, test, build). E2E Playwright en CI Linux.
+
+## 8. Statuts de fonctionnalité
+
+Enum central `FeatureStatus` dans `packages/config/src/features.ts` : `PLANIFIÉ | DÉVELOPPÉ | BRANCHÉ | OPÉRATIONNEL | BLOQUÉ`. Affiché via `<StatusBadge />` et page `/settings/status`. Un module non construit = page d'état honnête.

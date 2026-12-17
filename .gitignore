@@ -1,0 +1,31 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# build
+.next
+out
+dist
+.turbo
+build
+coverage
+playwright-report
+test-results
+
+# env
+.env
+.env.*
+!.env.example
+
+# os/editor
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# misc
+*.tsbuildinfo
+next-env.d.ts
+.swc

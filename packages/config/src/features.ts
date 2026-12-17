@@ -1,0 +1,93 @@
+/**
+ * Source unique des statuts de fonctionnalité (Livre 0.4).
+ * Toute fonctionnalité affichée dans l'UI doit référencer cette source.
+ */
+
+export const FEATURE_STATUSES = [
+  'PLANIFIÉ',
+  'DÉVELOPPÉ',
+  'BRANCHÉ',
+  'OPÉRATIONNEL',
+  'BLOQUÉ',
+] as const;
+
+export type FeatureStatus = (typeof FEATURE_STATUSES)[number];
+
+export type FeatureGroup =
+  | 'Créer'
+  | 'Médias'
+  | 'Intelligence'
+  | 'Automatiser'
+  | 'Collaborer'
+  | 'Plateforme';
+
+export interface FeatureDefinition {
+  id: string;
+  name: string;
+  group: FeatureGroup;
+  status: FeatureStatus;
+  description: string;
+  reason?: string;
+  href: string;
+}
+
+export const FEATURES: FeatureDefinition[] = [
+  // Créer
+  { id: 'chat', name: 'Chat', group: 'Créer', status: 'PLANIFIÉ', description: 'Conversations multi-IA avec streaming, pièces jointes et historique.', href: '/chat' },
+  { id: 'code', name: 'Code', group: 'Créer', status: 'PLANIFIÉ', description: 'Workspace de code avec agent, diffs validables et sandbox.', href: '/code' },
+  { id: 'builder', name: 'Builder', group: 'Créer', status: 'PLANIFIÉ', description: 'Génération de projets exécutables à partir d’une description.', href: '/builder' },
+  { id: 'deep-research', name: 'Deep Research', group: 'Créer', status: 'PLANIFIÉ', description: 'Recherche web sourcée avec rapport et citations vérifiables.', href: '/research' },
+
+  // Médias
+  { id: 'image', name: 'Image', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération et édition d’images via fournisseurs connectés.', href: '/studio/image' },
+  { id: 'video', name: 'Vidéo', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération vidéo via fournisseurs connectés.', href: '/studio/video' },
+  { id: 'audio', name: 'Audio', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération et traitement audio.', href: '/studio/audio' },
+  { id: 'voice', name: 'Voix', group: 'Médias', status: 'PLANIFIÉ', description: 'Synthèse et clonage vocal selon fournisseur.', href: '/studio/voice' },
+  { id: 'music', name: 'Musique', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération musicale via fournisseurs connectés.', href: '/studio/music' },
+  { id: 'documents', name: 'Documents', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération de PDF, DOCX, PPTX, XLSX.', href: '/studio/documents' },
+
+  // Intelligence
+  { id: 'model-center', name: 'Model Center', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Registre des modèles, capacités vérifiées, comparateur et arena.', href: '/models' },
+  { id: 'agent-studio', name: 'Agent Studio', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Configuration d’agents, outils, budgets et exécutions.', href: '/agents' },
+  { id: 'knowledge', name: 'Knowledge & Memory', group: 'Intelligence', status: 'PLANIFIÉ', description: 'RAG, collections de documents et mémoire utilisateur contrôlable.', href: '/knowledge' },
+  { id: 'data', name: 'Data', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Analyse de données et tableaux.', href: '/data' },
+  { id: 'translate', name: 'Translate', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Traduction et localisation.', href: '/translate' },
+  { id: 'browser', name: 'Browser', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Navigation web automatisée avec garde-fous SSRF.', href: '/browser' },
+
+  // Automatiser
+  { id: 'workflow', name: 'Workflow', group: 'Automatiser', status: 'PLANIFIÉ', description: 'Éditeur de workflows à nœuds.', href: '/workflows' },
+  { id: 'automation', name: 'Automation', group: 'Automatiser', status: 'PLANIFIÉ', description: 'Déclencheurs planifiés et webhooks.', href: '/automation' },
+  { id: 'deploy', name: 'Deploy', group: 'Automatiser', status: 'PLANIFIÉ', description: 'Déploiements connectés, statuts et logs réels.', href: '/deploy' },
+
+  // Collaborer
+  { id: 'team', name: 'Team', group: 'Collaborer', status: 'PLANIFIÉ', description: 'Membres, rôles et invitations.', href: '/team' },
+  { id: 'project-manager', name: 'Project Manager', group: 'Collaborer', status: 'PLANIFIÉ', description: 'Gestion de projets et tâches.', href: '/projects' },
+
+  // Plateforme
+  { id: 'api-center', name: 'API Center', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Clés API, usage, webhooks et documentation.', href: '/api-center' },
+  { id: 'security', name: 'Security', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Sessions, appareils, audit et contrôles de sécurité.', href: '/settings/security' },
+  { id: 'analytics', name: 'Analytics', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Métriques réelles d’usage, latence, coûts et erreurs.', href: '/analytics' },
+  { id: 'settings', name: 'Settings', group: 'Plateforme', status: 'DÉVELOPPÉ', description: 'Préférences, compte, organisation et statut des fonctionnalités.', href: '/settings' },
+  { id: 'admin', name: 'Admin', group: 'Plateforme', status: 'PLANIFIÉ', description: 'Administration plateforme (utilisateurs, plans, modèles, modération).', href: '/admin' },
+];
+
+export function getFeature(id: string): FeatureDefinition | undefined {
+  return FEATURES.find((f) => f.id === id);
+}
+
+export function getFeaturesByGroup(): Record<FeatureGroup, FeatureDefinition[]> {
+  return FEATURES.reduce<Record<FeatureGroup, FeatureDefinition[]>>(
+    (acc, feature) => {
+      acc[feature.group].push(feature);
+      return acc;
+    },
+    {
+      Créer: [],
+      Médias: [],
+      Intelligence: [],
+      Automatiser: [],
+      Collaborer: [],
+      Plateforme: [],
+    },
+  );
+}
