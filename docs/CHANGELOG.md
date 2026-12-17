@@ -16,16 +16,18 @@
 - CI GitHub Actions (typecheck, lint, test, build).
 
 ### Vérifications exécutées (réelles)
-- `pnpm install` : OK.
-- `pnpm typecheck` : À consigner après exécution.
-- `pnpm lint` : À consigner après exécution.
-- `pnpm test` : À consigner après exécution.
-- `pnpm build` : À consigner après exécution.
+- `pnpm install` (concurrence 1) : **ÉCHEC (bloquant environnement)** — `ERR_PNPM_ENOSPC` (no space left on device) sur Termux Android. Disque plein (`/data` 52G utilisé, 9.1M dispo). `pnpm-lock.yaml` non généré, `node_modules` partiel (235M).
+- `pnpm typecheck` : **NON EXÉCUTÉ** — bloqué car installation incomplète + espace disque insuffisant. À exécuter en CI / machine avec espace libre.
+- `pnpm lint` : **NON EXÉCUTÉ** — bloqué car installation incomplète + espace disque insuffisant. À exécuter en CI / machine avec espace libre.
+- `pnpm test` : **NON EXÉCUTÉ** (hors périmètre demandé sur ce téléphone).
+- `pnpm build` : **NON EXÉCUTÉ** (hors périmètre demandé sur ce téléphone; CI GitHub Actions).
+- Playwright/e2e : **NON EXÉCUTÉ** (hors périmètre demandé sur ce téléphone; navigateurs/CI Linux).
 
 ### Blocages / limites connues
-- Supabase non configuré : auth/DB/RLS/storage non branchés (Lot 1).
-- Aucun fournisseur IA configuré : gateway/chat non opérationnels (Lot 2).
-- Redis absent : jobs worker inertes.
-- Stripe/Mobile Money absents : facturation non branchée (Lot 3).
+- **Environnement Termux (Android) saturé** : disque `/data` plein (100%, ~9.1M libres). `pnpm install` échoue (`ERR_PNPM_ENOSPC`), donc typecheck/lint ne peuvent pas être exécutés localement. Action requise : libérer de l'espace ou exécuter install+typecheck+lint+build en CI (workflow fourni).
+- Supabase non configuré : auth/DB/RLS/storage non branchés (Lot 1) — BLOQUÉ.
+- Aucun fournisseur IA configuré : gateway/chat non opérationnels (Lot 2) — BLOQUÉ.
+- Redis absent : jobs worker inertes — BLOQUÉ.
+- Stripe/Mobile Money absents : facturation non branchée (Lot 3) — BLOQUÉ.
 - Playwright navigateurs non installés sur Termux Android : e2e non exécutés localement (fournis pour CI).
-- `next/font/google` requiert réseau au build pour télécharger Geist/Instrument Serif ; en environnement hors-ligne le build peut échouer au chargement des polices (à valider).
+- `next/font/google` requiert réseau au build pour télécharger Geist/Instrument Serif ; en environnement hors-ligne le build peut échouer au chargement des polices (à valider en CI).
