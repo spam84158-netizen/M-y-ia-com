@@ -19,6 +19,7 @@
 | `POST` | `/api/chat` | `messages`, `model?`, `mode`, `temperature?`, `task` | `text/event-stream` (`meta`, `text`, `error`, `done`) |
 | `POST` | `/api/research` | `query`, `model?`, `mode` | `text/event-stream` (`meta`, `sources`, `notice`, `text`, `error`, `done`) |
 | `POST` | `/api/agents/run` | `objective`, `model?`, `mode` | `text/event-stream` (`meta`, `text`, `error`, `done`) |
+| `POST` | `/api/compare` | `prompt`, `models: [idA, idB]`, `mode` | `text/event-stream` événements `slot: A\|B` (`meta`, `text`, `error`, `done`) |
 
 Le mode `libre` est refusé côté serveur tant que les conditions d’accès (âge, abonnement, consentement, fournisseur `mature_allowed`) ne sont pas vérifiées. Les catégories absolues sont bloquées en entrée et en sortie (`packages/ai/src/moderation.ts`).
 

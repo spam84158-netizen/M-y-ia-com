@@ -103,3 +103,19 @@
 - Push GitHub toujours BLOQUÉ sur cet appareil (`could not read Username for 'https://github.com'`, `gh auth status` non connecté). Aucun commit n’a été poussé ni réécrit.
 - Supabase, clés IA/recherche, Stripe/Mobile Money, Redis, sandbox et Sentry absents : les modules sont DÉVELOPPÉS, pas CONNECTÉS ni OPÉRATIONNELS.
 - Jetons développeur, workflows, analytics, admin complet et durcissement final restent PLANIFIÉS/BLOQUÉS avec raison.
+
+
+## Finalisation Model Center (2026-12-17)
+
+### Ajouté
+- `POST /api/compare` : comparaison de deux modèles distincts via deux appels réels en parallèle, modération entrée/sortie, événements SSE étiquetés `slot: A|B`. Les modèles non connectés renvoient une erreur explicite, jamais une réponse simulée.
+- `apps/web/src/components/models/model-comparator.tsx` : sélection de deux modèles, même prompt, deux panneaux de sortie, bouton Stop. Le vote d’arène persistant reste BLOQUÉ (aucune base sécurisée).
+- Registre, `docs/FEATURES.md`, `docs/PLAN.md`, `docs/API.md`, API Center et smoke Playwright mis à jour.
+
+### Vérifications exécutées (réelles)
+- `pnpm -r --workspace-concurrency=1 run typecheck` : **RÉUSSI**.
+- `pnpm -r --workspace-concurrency=1 run lint` : **RÉUSSI**.
+- `pnpm test`, `pnpm build`, Playwright : **NON EXÉCUTÉS localement** (contrainte utilisateur/Termux) ; CI requise.
+
+### Push
+- Nouvelle tentative réelle : `GIT_TERMINAL_PROMPT=0 git push origin main` → `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. Aucun commit n’a été poussé ni réécrit.

@@ -37,7 +37,8 @@
 - [x] Documentation `docs/PROVIDERS.md`.
 - [ ] Clés fournisseurs → BLOQUÉ ; aucun modèle marqué OPÉRATIONNEL sans clé et tests d'acceptation.
 - [x] Modération hard-block entrée/sortie (`packages/ai/src/moderation.ts`) + test unitaire (`moderation.test.ts`).
-- [ ] Crédits/quotas, reprise SSE, pièces jointes, comparateur/arena → à faire.
+- [x] Comparateur 2 modèles (`POST /api/compare`) avec appels réels en parallèle, sans vote simulé.
+- [ ] Crédits/quotas, reprise SSE, pièces jointes, vote arène persisté → à faire/BLOQUÉ sans base.
 
 ## Lot 3 — Monétisation et modes
 

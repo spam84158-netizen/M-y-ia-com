@@ -35,6 +35,7 @@ test('model center exposes real provider status', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Model Center' })).toBeVisible();
   await expect(page.getByText('Fournisseurs')).toBeVisible();
   await expect(page.getByText('OPENAI_API_KEY')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Comparateur' })).toBeVisible();
 });
 
 test('login page is honest when Supabase is unconfigured', async ({ page }) => {

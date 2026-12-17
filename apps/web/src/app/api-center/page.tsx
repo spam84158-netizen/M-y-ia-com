@@ -14,6 +14,7 @@ const ENDPOINTS = [
   { method: 'GET', path: '/api/research', description: 'Statut des fournisseurs de recherche web.' },
   { method: 'POST', path: '/api/research', description: 'Recherche sourcée + synthèse IA (SSE).' },
   { method: 'POST', path: '/api/agents/run', description: 'Exécution d’agent via le gateway IA (SSE).' },
+  { method: 'POST', path: '/api/compare', description: 'Comparaison de deux modèles connectés (SSE avec slot A/B).' },
   { method: 'GET', path: '/api/account', description: 'Session utilisateur Supabase réelle.' },
   { method: 'PATCH', path: '/api/account', description: 'Mise à jour e-mail / mot de passe via Supabase Auth.' },
   { method: 'GET', path: '/api/auth/session', description: 'État de session (configuration incluse).' },

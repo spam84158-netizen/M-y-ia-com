@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { AppShell } from '@/components/layout/app-shell';
+import { ModelComparator } from '@/components/models/model-comparator';
 import { cn } from '@/lib/cn';
 
 type ModelRow = {
@@ -116,6 +117,8 @@ export default function ModelsPage() {
             Les valeurs (contexte/prix/capacités) sont des informations de registre à vérifier avant production (voir <code className="font-[family-name:var(--font-geist-mono)]">docs/PROVIDERS.md</code>). Le routage réel n’utilise que les fournisseurs dont la clé est configurée.
           </p>
         </section>
+
+        <ModelComparator models={models} />
       </div>
     </AppShell>
   );

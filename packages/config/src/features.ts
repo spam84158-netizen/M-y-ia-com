@@ -49,7 +49,7 @@ export const FEATURES: FeatureDefinition[] = [
   { id: 'documents', name: 'Documents', group: 'Médias', status: 'PLANIFIÉ', description: 'Génération de PDF, DOCX, PPTX, XLSX.', href: '/studio/documents' },
 
   // Intelligence
-  { id: 'model-center', name: 'Model Center', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Registre modèles/fournisseurs réel (statut env). Comparateur/arena non implémentés.', href: '/models' },
+  { id: 'model-center', name: 'Model Center', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Registre réel + comparateur de deux modèles via appels parallèles. Vote arène persisté BLOQUÉ sans base sécurisée.', href: '/models' },
   { id: 'agent-studio', name: 'Agent Studio', group: 'Intelligence', status: 'DÉVELOPPÉ', description: 'Exécution d’agents via gateway IA réel (plan/exécution/limites). Outils externes (shell/web/deploy/DB) BLOQUÉS sans intégrations.', href: '/agents' },
   { id: 'knowledge', name: 'Knowledge & Memory', group: 'Intelligence', status: 'PLANIFIÉ', description: 'RAG, collections de documents et mémoire utilisateur contrôlable.', href: '/knowledge' },
   { id: 'data', name: 'Data', group: 'Intelligence', status: 'PLANIFIÉ', description: 'Analyse de données et tableaux.', href: '/data' },

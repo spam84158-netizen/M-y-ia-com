@@ -24,7 +24,7 @@
 | Voix | Médias | PLANIFIÉ | Lot 6. Fournisseur requis. |
 | Musique | Médias | PLANIFIÉ | Lot 6. Fournisseur requis. |
 | Documents | Médias | PLANIFIÉ | Lot 6. |
-| Model Center | Intelligence | DÉVELOPPÉ | Registre + statuts réels via `/api/models`. Comparateur/arena à faire. |
+| Model Center | Intelligence | DÉVELOPPÉ | Registre + statuts réels via `/api/models` et comparateur 2 modèles via `/api/compare`. Vote arène persisté BLOQUÉ sans base. |
 | Agent Studio | Intelligence | DÉVELOPPÉ | Exécution d’agents via gateway réel (plan/exécution/limites). Outils externes (shell, navigateur, DB, déploiement, paiements) BLOQUÉS. |
 | Knowledge & Memory | Intelligence | PLANIFIÉ | Lot 5. |
 | Data | Intelligence | PLANIFIÉ | Horizon. |
