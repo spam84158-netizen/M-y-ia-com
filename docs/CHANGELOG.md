@@ -174,3 +174,6 @@
 - Aucun `CF_API_TOKEN` / `CLOUDFLARE_API_TOKEN` ni profil Wrangler local : authentification Cloudflare absente.
 - `preview:cloudflare`, `deploy:cloudflare` et le déploiement sur `allwork-ai` : **NON EXÉCUTÉS / BLOQUÉS** (plateforme + authentification). Aucun résultat simulé.
 - `pnpm test`, Playwright et audit visuel navigateur : **NON EXÉCUTÉS ici** (contraintes déjà documentées).
+
+### Push
+- Push normal réel : `git push origin main` → `e794239..84bbf63  main -> main`. Vérifié par `git ls-remote origin refs/heads/main` = `84bbf637044c6fc92baeb2319a1df8fde0e14653`, identique au commit local ; aucun `--force`, historique préservé.
