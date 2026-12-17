@@ -119,7 +119,9 @@
 - `pnpm -r --workspace-concurrency=1 run typecheck` : **RÉUSSI**.
 - `pnpm -r --workspace-concurrency=1 run lint` : **RÉUSSI**.
 - `pnpm test` : **NON EXÉCUTÉ localement** (contrainte utilisateur/Termux). Tests Vitest ajoutés pour CI.
-- `pnpm build`, Playwright, captures `docs/screens/` : **NON EXÉCUTÉS localement** (contrainte utilisateur/Termux). CI requise.
+- `pnpm build` : le wrapper racine Turbo échoue sur Termux (`@turbo/linux-arm64` : `unexpected e_type: 2`). **Contournement réel exécuté** : `pnpm -r --workspace-concurrency=1 run build` → **RÉUSSI** (Next.js 15.5.31 : 39 pages générées, compilation OK ; worker `tsc` OK).
+- Vérifications HTTP réelles sur `next start -p 3100` : 11 pages en 200 (`/`, `/settings/status`, `/api-center`, `/knowledge`, `/workflows`, `/analytics`, `/admin`, `/studios/{image,audio,video,music}`) ; `/api/admin` 200 avec `configured=false`, `allowed=false`, raison « Supabase non configuré » ; `/api/analytics` 200 avec portée « processus serveur courant (non persistant) » ; `/api/integrations` 15 entrées toutes booléennes ; `/api/integrations/media` 8 capacités toutes booléennes ; `/api/knowledge` 0 document ; `/api/media/image` 503 avec raison « BLOQUÉ : aucune clé serveur disponible » ; `/api/workflow/run` 200 SSE avec `done=1`, `steps=2`. Aucun motif de secret détecté dans les réponses ni l’API Center.
+- Playwright, captures `docs/screens/` : **NON EXÉCUTÉS localement** (plateforme Android non supportée par `playwright install chromium`). CI requise.
 
 ### Audit visuel
 - Inspection statique complète des pages/composants/tokens réalisée (`docs/VISUAL_AUDIT.md`).
@@ -128,7 +130,7 @@
 ### Blocages honnêtes
 - Aucune clé média/IA/recherche, aucun projet Supabase/service role, aucun Stripe/Mobile Money, aucun Redis, aucun sandbox : fonctionnalités concernées DÉVELOPPÉES mais non CONNECTÉES/OPÉRATIONNELLES.
 - Knowledge/Analytics restent volatils (processus serveur) : persistance BLOQUÉE sans base.
-- Push GitHub non tenté (authentification non confirmée sur cet appareil ; tentative précédente : `fatal: could not read Username for 'https://github.com': terminal prompts disabled`). Aucun commit réécrit.
+- Push GitHub : tentative réelle demandée après vérification. Distant `origin` = `https://github.com/spam84158-netizen/M-y-ia-com.git`, branche `main`, 10 commits locaux non poussés. `gh auth status` → « You are not logged into any GitHub hosts » ; aucun token d’environnement (`GH_TOKEN`, `GITHUB_TOKEN`, `GIT_TOKEN`, `GITHUB_PAT`) détecté. Aucun push réussi tant que l’authentification n’est pas fournie. Aucun commit réécrit, aucun `--force`.
 
 ## Finalisation Model Center (2026-12-17)
 
